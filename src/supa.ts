@@ -140,7 +140,11 @@ export async function sendCode(email: string): Promise<void> {
   must(await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: true } }));
 }
 export async function verifyCode(email: string, token: string): Promise<void> {
-  must(await sb.auth.verifyOtp({ email, token, type: "email" }));
+  const r = await sb.auth.verifyOtp({ email, token, type: "email" });
+  if (!r.error) return;
+  // A code from "Create account" confirms the sign-up.
+  const s = await sb.auth.verifyOtp({ email, token, type: "signup" });
+  if (s.error) throw r.error;
 }
 export async function passwordSignIn(email: string, password: string): Promise<void> {
   must(await sb.auth.signInWithPassword({ email, password }));
@@ -149,8 +153,8 @@ export async function passwordSignUp(email: string, password: string): Promise<b
   const data = must<{ session: unknown }>(await sb.auth.signUp({ email, password }));
   return !!data.session; // false: a confirmation email was sent first
 }
-export async function resetPassword(email: string): Promise<void> {
-  must(await sb.auth.resetPasswordForEmail(email));
+export async function setPassword(password: string): Promise<void> {
+  must(await sb.auth.updateUser({ password }));
 }
 
 /** Google: Supabase's sign-in page in an in-app browser that returns to fittogether://auth. */

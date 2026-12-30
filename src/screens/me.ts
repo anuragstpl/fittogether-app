@@ -4,8 +4,8 @@ import { PRO_PLANS, PRO_PRODUCT, IOS_PRO_IDS, FREE_LIMITS } from "../config";
 import { streak, totals, weeklyMinutes, type DayLog } from "../core";
 import { kit, onMobile, platform, shareText } from "../native";
 import { close, isPro, open, refresh, register, root, state } from "../state";
-import { deleteAccount, exportMyData, myGoals, myLogs, saveProfile, sb, signOut, weights, words, type Log } from "../supa";
-import { $, $$, addDays, avatar, busy, confirmSheet, esc, icon, monday, shortDate, today, toast } from "../ui";
+import { deleteAccount, exportMyData, myGoals, myLogs, saveProfile, sb, setPassword, signOut, weights, words, type Log } from "../supa";
+import { $, $$, addDays, avatar, busy, confirmSheet, esc, icon, monday, sheet, shortDate, today, toast } from "../ui";
 
 const toDayLog = (l: Log): DayLog => ({
   day: l.day,
@@ -122,6 +122,7 @@ register("profile", () => ({
         <section class="card list">
           <button class="row" id="health" style="min-height:56px"><span class="grow"><span class="row-title" style="font-weight:600">Health profile</span><span class="row-sub" style="display:block">${esc(healthLine)}</span></span>${icon.next}</button>
           <button class="row" id="you"><span class="grow" style="font-size:15px;font-weight:600">Name, username & colour</span>${icon.next}</button>
+          <button class="row" id="password"><span class="grow" style="font-size:15px;font-weight:600">Set a password</span>${icon.next}</button>
           <div class="row"><span class="grow" style="font-size:15px;font-weight:600">Workout reminder</span><input type="time" id="remind" value="${esc(p.reminder_time?.slice(0, 5) ?? "")}" style="border:0;background:none;font-size:15px;color:var(--muted)"></div>
           <button class="row" id="steps"><span class="grow" style="font-size:15px;font-weight:600">Steps from my phone</span><span class="small" style="color:var(--teal-dark);font-weight:700">${onMobile ? "Check" : "On your phone"}</span></button>
         </section>
@@ -139,6 +140,25 @@ register("profile", () => ({
     $(r, "#pro")?.addEventListener("click", () => open("pro"));
     $(r, "#health").addEventListener("click", () => open("health"));
     $(r, "#you").addEventListener("click", () => open("you-edit"));
+    $(r, "#password").addEventListener("click", () =>
+      sheet(
+        `<h2 class="h1" style="font-size:22px">Set a password</h2>
+         <p class="small muted">Then you can sign in with your email and password, as well as with a code.</p>
+         <label class="field"><span>New password</span><input class="input" id="np" type="password" autocomplete="new-password" minlength="8"></label>
+         <button class="btn" id="np-save">Save password</button>`,
+        (el, closeSheet) => {
+          $(el, "#np-save").addEventListener("click", (e) =>
+            busy(e.currentTarget as HTMLButtonElement, async () => {
+              const v = $<HTMLInputElement>(el, "#np").value;
+              if (v.length < 8) return toast("Passwords need at least 8 characters");
+              await setPassword(v);
+              closeSheet();
+              toast("Password saved");
+            }, words),
+          );
+        },
+      ),
+    );
     $$(r, "[data-share]").forEach((b) =>
       b.addEventListener("click", () =>
         busy(b as HTMLButtonElement, async () => {

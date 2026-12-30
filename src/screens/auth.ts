@@ -3,7 +3,7 @@ import { SIGN_IN } from "../config";
 import { addPluginListener } from "@tauri-apps/api/core";
 import { kit, onMobile, platform } from "../native";
 import { state, open, register } from "../state";
-import { appleSignIn, googleSignIn, passwordSignIn, passwordSignUp, resetPassword, sendCode, verifyCode, words } from "../supa";
+import { appleSignIn, googleSignIn, passwordSignIn, passwordSignUp, sendCode, verifyCode, words } from "../supa";
 import { $, $$, busy, esc, icon, logo, sheet, toast } from "../ui";
 import { afterSignIn } from "../flow";
 
@@ -134,11 +134,16 @@ function passwordSheet(prefill: string): void {
         pass.autocomplete = mode === "in" ? "current-password" : "new-password";
         $(el, "#pw-mode").textContent = mode === "in" ? "New here? Create an account" : "Have an account? Sign in";
       });
+      // Forgot: sign in with an emailed code instead, then set a new password in Profile.
       $(el, "#pw-forgot").addEventListener("click", async () => {
-        const v = $<HTMLInputElement>(el, "#pw-email").value.trim();
+        const v = $<HTMLInputElement>(el, "#pw-email").value.trim().toLowerCase();
         if (!validEmail(v)) return toast("Enter your email first");
-        const ok = await busy(null, () => resetPassword(v), words);
-        if (ok !== undefined) toast("We sent you a link to set a new password");
+        state.email = v;
+        const ok = await busy(null, () => sendCode(v), words);
+        if (ok === undefined) return;
+        close();
+        toast("We emailed you a code. After signing in, set a new password in Profile.", 4500);
+        void open("verify");
       });
       go.addEventListener("click", async () => {
         const v = $<HTMLInputElement>(el, "#pw-email").value.trim().toLowerCase();
@@ -148,7 +153,9 @@ function passwordSheet(prefill: string): void {
         await busy(go, async () => {
           if (mode === "in") await passwordSignIn(v, pass.value);
           else if (!(await passwordSignUp(v, pass.value))) {
-            toast("Check your email to confirm your account, then sign in", 5000);
+            // Supabase emailed a code to confirm the address first.
+            close();
+            void open("verify");
             return;
           }
           close();
