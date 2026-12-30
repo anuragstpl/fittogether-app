@@ -114,7 +114,7 @@ export function words(e: unknown): string {
   if (/TOO_MANY_INVITES/.test(m)) return "That's a lot of invites for one day. Try again tomorrow.";
   if (/Token has expired|otp_expired|invalid.*otp/i.test(m)) return "That code has expired or is wrong. Ask for a new one.";
   if (/Invalid login credentials/i.test(m)) return "Wrong email or password.";
-  if (/Email not confirmed/i.test(m)) return "Confirm your email first: open the link we sent you.";
+  if (/Email not confirmed/i.test(m)) return "Confirm your email first with the code we sent you.";
   if (/rate limit|too many/i.test(m)) return "Too many tries. Wait a minute and try again.";
   if (/duplicate key.*username|profiles_username_key/i.test(m)) return "That username is taken.";
   if (/Failed to fetch|NetworkError|network/i.test(m)) return "No connection. Check your internet and try again.";

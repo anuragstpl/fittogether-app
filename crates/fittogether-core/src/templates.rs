@@ -51,7 +51,9 @@ pub fn week(id: &str, week: u32) -> Option<Vec<Option<Session>>> {
                 if w >= 7 {
                     s(t, 35, vec![mv("Warm-up walk", "5 min"), mv("Easy run", format!("{} min", 20 + (w - 7) * 5)), mv("Calf stretch", "2 × 30 s")])
                 } else {
-                    s(t, 30, vec![mv("Warm-up walk", "5 min"), mv("Run 1 min, walk 90 s", format!("{reps} × ({run} min run)")), mv("Cool-down stretch", "5 min")])
+                    // each block: run `run` minutes, then walk 90 s (the timer counts the whole block)
+                    let block = format!("{}", run as f32 + 1.5);
+                    s(t, 30, vec![mv("Warm-up walk", "5 min"), mv(&format!("Run {run} min, walk 90 s"), format!("{reps} × {block} min")), mv("Cool-down stretch", "5 min")])
                 }
             };
             vec![session("Run-walk"), None, session("Run-walk"), None, None, session("Run-walk"), None]

@@ -27,3 +27,5 @@ dist-ssr
 target/
 demo/
 src-tauri/gen/schemas
+dist-demo
+store-shots/out

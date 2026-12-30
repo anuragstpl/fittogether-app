@@ -92,7 +92,11 @@ static EXERCISES: &[Exercise] = &[
 ];
 
 fn find(name: &str) -> Option<&'static Exercise> {
-    let n = name.trim().to_lowercase();
+    let mut n = name.to_lowercase();
+    // Couch to 5K's blocks grow each week ("Run 3 min, walk 90 s"); they share one entry.
+    if n.starts_with("run ") && n.ends_with(" min, walk 90 s") {
+        n = "run 1 min, walk 90 s".into();
+    }
     EXERCISES.iter().find(|e| e.name.to_lowercase() == n)
 }
 

@@ -1,10 +1,24 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 // @ts-expect-error type error without @types/node package
 import process from "node:process";
 const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
-export default defineConfig(() => ({
+// `vite build --mode demo`: the screens run on a made-up crew (src/demo-supa.ts) instead of
+// Supabase, for store screenshots and design checks.
+function demoBackend(): Plugin {
+  return {
+    name: "fittogether-demo-backend",
+    enforce: "pre",
+    async resolveId(source, importer) {
+      if (!importer || importer.endsWith("demo-supa.ts") || !/(^|\/)supa$/.test(source)) return null;
+      return this.resolve(source.replace(/supa$/, "demo-supa.ts"), importer);
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: mode === "demo" ? [demoBackend()] : [],
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
