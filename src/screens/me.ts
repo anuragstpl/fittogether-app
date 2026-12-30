@@ -1,6 +1,6 @@
 // Your progress, profile & privacy, and FitTogether Pro.
 import { isPermissionGranted, requestPermission, Schedule, sendNotification, cancel } from "@tauri-apps/plugin-notification";
-import { PRO_PLANS, PRO_PRODUCT, IOS_PRO_IDS, FREE_LIMITS } from "../config";
+import { PRO_PLANS, PRO_PRODUCT, IOS_PRO_IDS, FREE_LIMITS, PRO_ON_SALE } from "../config";
 import { streak, totals, weeklyMinutes, type DayLog } from "../core";
 import { kit, onMobile, platform, shareText } from "../native";
 import { close, isPro, open, refresh, register, root, state } from "../state";
@@ -109,7 +109,7 @@ register("profile", () => ({
       <div class="scroll">
         <div style="display:flex;align-items:center;gap:14px;margin-top:-6px">
           ${avatar(p.display_name, p.color, "lg")}
-          <div class="grow"><h1 class="h1" style="font-size:24px">${esc(p.display_name)}</h1><div class="small muted">@${esc(p.username ?? "")} · ${isPro() ? "Pro" : "Free plan"}</div></div>
+          <div class="grow"><h1 class="h1" style="font-size:24px">${esc(p.display_name)}</h1><div class="small muted">@${esc(p.username ?? "")}${PRO_ON_SALE ? ` · ${isPro() ? "Pro" : "Free plan"}` : ""}</div></div>
           ${isPro() ? "" : `<button class="pill-btn sun" id="pro">Go Pro</button>`}
         </div>
         <section class="card list">

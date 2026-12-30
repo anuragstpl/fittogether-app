@@ -9,6 +9,9 @@ export const JOIN_PAGE = "https://anuragstpl.github.io/fittogether/join/";
 export const AUTH_REDIRECT = "fittogether://auth";
 
 /** The Pro subscription in Google Play and the App Store. */
+/** Pro goes on sale once the Play and App Store subscriptions are set up. Until then every
+ *  feature is free for everyone (the database's is_pro() says the same). */
+export const PRO_ON_SALE = false;
 export const PRO_PRODUCT = "fittogether_pro";
 export const PRO_PLANS = { yearly: "yearly", monthly: "monthly" } as const;
 export const IOS_PRO_IDS = { yearly: "fittogether_pro_yearly", monthly: "fittogether_pro_monthly" } as const;

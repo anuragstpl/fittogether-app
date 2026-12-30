@@ -3,6 +3,7 @@ import type { AdaptedMove, Health, Session } from "./core";
 import { adapt, templateWeek } from "./core";
 import type { Crew, Log, PlanRef, Profile } from "./supa";
 import { daysBetween, today, weekday } from "./ui";
+import { PRO_ON_SALE } from "./config";
 
 export const state = {
   email: "",
@@ -21,6 +22,7 @@ export const state = {
 export const blankHealth = (): Health => ({ age: null, heightCm: null, weightKg: null, activity: "light", conditions: [], diet: "everything", allergies: [] });
 
 export function isPro(): boolean {
+  if (!PRO_ON_SALE) return true;
   const u = state.profile?.pro_until;
   return !!u && new Date(u).getTime() > Date.now();
 }
