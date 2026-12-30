@@ -51,7 +51,7 @@ class AnalyticsConsentArgs: Decodable {
 }
 
 /// Anonymous usage stats. Firebase is linked into the app target (scripts/ios-setup.rb adds the
-/// package and -ObjC), not into this plugin, so it is reached through the Objective-C runtime.
+/// package and force-loads it), not into this plugin, so it is reached through the Objective-C runtime.
 /// Without Firebase in the app every call here does nothing.
 enum UsageStats {
   static var ready = false

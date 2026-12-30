@@ -38,8 +38,10 @@ target['dependencies'] ||= []
 end
 
 # Firebase Analytics (usage stats): the Swift package goes in the app target (the mobilekit
-# plugin reaches it through the Objective-C runtime), its config file in the app bundle, and
-# -ObjC so its classes are linked even though nothing names them directly.
+# plugin reaches it through the Objective-C runtime) and its config file in the app bundle.
+# Firebase's two prebuilt static frameworks are force-loaded so their classes and categories
+# are linked even though nothing names them. (-ObjC would do that too, but it also loads the
+# Tauri Swift objects that each plugin carries in libapp.a, which then clash.)
 spec['packages'] ||= {}
 spec['packages']['Firebase'] = { 'url' => 'https://github.com/firebase/firebase-ios-sdk', 'from' => '13.3.0' }
 %w[FirebaseCore FirebaseAnalyticsCore].each do |product|
@@ -54,8 +56,11 @@ if File.exist?(fb)
   target['sources'] << res unless target['sources'].include?(res)
 end
 flags = Array(target['settings']['base']['OTHER_LDFLAGS'] || ['$(inherited)'])
-flags = flags.flat_map { |f| f.to_s.split(' ') }
-flags << '-ObjC' unless flags.include?('-ObjC')
+flags = flags.flat_map { |f| f.to_s.split(' ') } - ['-ObjC']
+%w[FirebaseAnalytics GoogleAppMeasurement].each do |fw|
+  flag = "-Wl,-force_load,$(BUILT_PRODUCTS_DIR)/#{fw}.framework/#{fw}"
+  flags << flag unless flags.include?(flag)
+end
 target['settings']['base']['OTHER_LDFLAGS'] = flags.join(' ')
 
 File.write(path, spec.to_yaml)
