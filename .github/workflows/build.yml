@@ -1,0 +1,124 @@
+name: Build (Android + iOS)
+
+# One commit, one version, both phones. The checks run once; then the Android and iOS
+# builds start from that same commit and read the same version and build number from
+# src-tauri/tauri.conf.json (set with `node scripts/version.mjs`).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    name: Engine tests and screens
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      build: ${{ steps.v.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates/fittogether-core -> target
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Engine tests (advice, plans, progress)
+        run: cargo test --release --manifest-path crates/fittogether-core/Cargo.toml
+      - name: Type-check and build the screens
+        run: npm run build
+      - id: v
+        name: Version and build number
+        run: |
+          echo "version=$(node -p "require('./src-tauri/tauri.conf.json').version")" >> "$GITHUB_OUTPUT"
+          echo "build=$(node -p "require('./src-tauri/tauri.conf.json').bundle.android.versionCode")" >> "$GITHUB_OUTPUT"
+
+  android:
+    name: Android
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Use the runner's Android NDK
+        run: echo "NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build APK (arm64, debug-signed, installs on any phone)
+        run: npm run tauri android build -- --debug --apk --target aarch64
+      - name: Name the APK
+        run: cp "$(find src-tauri/gen/android/app/build/outputs/apk -name '*.apk' | head -1)" fittogether-${{ needs.check.outputs.version }}-${{ needs.check.outputs.build }}-arm64.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fittogether-android
+          path: fittogether-*.apk
+
+  ios:
+    name: iOS
+    needs: check
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: brew install xcodegen
+      - run: npm ci
+      - name: Generate the Xcode project
+        run: |
+          npm run tauri ios init -- --ci
+          cp src-tauri/icons/ios/*.png src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset/
+          ruby scripts/ios-setup.rb
+          cd src-tauri/gen/apple && xcodegen generate
+      - name: Build for the iPhone simulator (no signing needed)
+        run: npm run tauri ios build -- --debug --target aarch64-sim --ci
+      - name: Install, launch and check on the simulator
+        run: bash scripts/ios-sim-test.sh ios-sim-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fittogether-ios-simulator
+          path: ios-sim-out
+
+  same-build:
+    name: Both built from one commit
+    needs: [check, android, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "### FitTogether ${{ needs.check.outputs.version }} (build ${{ needs.check.outputs.build }})" >> "$GITHUB_STEP_SUMMARY"
+          echo "Android and iOS both built from ${GITHUB_SHA::7}." >> "$GITHUB_STEP_SUMMARY"

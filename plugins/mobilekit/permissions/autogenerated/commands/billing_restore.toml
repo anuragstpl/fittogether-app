@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-billing-restore"
+description = "Enables the billing_restore command without any pre-configured scope."
+commands.allow = ["billing_restore"]
+
+[[permission]]
+identifier = "deny-billing-restore"
+description = "Denies the billing_restore command without any pre-configured scope."
+commands.deny = ["billing_restore"]

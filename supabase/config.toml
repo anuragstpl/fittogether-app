@@ -1,0 +1,7 @@
+project_id = "myxeshejmwzcrrgolxer"
+
+[functions.send-invite]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true

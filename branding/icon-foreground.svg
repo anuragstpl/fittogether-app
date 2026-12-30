@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#13827c"/>
+      <stop offset="1" stop-color="#0b5a56"/>
+    </linearGradient>
+    <clipPath id="top"><rect width="1024" height="512"/></clipPath>
+  </defs>
+  
+  <circle cx="404" cy="512" r="212" fill="none" stroke="#ffd166" stroke-width="96"/>
+  <circle cx="620" cy="512" r="212" fill="none" stroke="#ff8a66" stroke-width="96"/>
+  <!-- the yellow ring passes over the coral one at the top and under it at the bottom: linked -->
+  <circle cx="404" cy="512" r="212" fill="none" stroke="#ffd166" stroke-width="96" clip-path="url(#top)"/>
+</svg>

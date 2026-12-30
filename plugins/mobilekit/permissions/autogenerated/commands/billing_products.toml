@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-billing-products"
+description = "Enables the billing_products command without any pre-configured scope."
+commands.allow = ["billing_products"]
+
+[[permission]]
+identifier = "deny-billing-products"
+description = "Denies the billing_products command without any pre-configured scope."
+commands.deny = ["billing_products"]

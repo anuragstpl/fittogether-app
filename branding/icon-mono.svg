@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Android themed icon: one colour, the linked rings drawn with gaps where they cross -->
+  <defs>
+    <clipPath id="top"><rect width="1024" height="514"/></clipPath>
+    <clipPath id="bottom"><rect y="510" width="1024" height="514"/></clipPath>
+    <mask id="coralGap" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <circle cx="404" cy="512" r="212" fill="none" stroke="#000" stroke-width="140" clip-path="url(#top)"/>
+    </mask>
+    <mask id="yellowGap" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <circle cx="620" cy="512" r="212" fill="none" stroke="#000" stroke-width="140"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke="#fff" stroke-width="96">
+    <circle cx="404" cy="512" r="212" clip-path="url(#top)"/>
+    <g mask="url(#yellowGap)"><circle cx="404" cy="512" r="212" clip-path="url(#bottom)"/></g>
+    <g mask="url(#coralGap)"><circle cx="620" cy="512" r="212"/></g>
+  </g>
+</svg>

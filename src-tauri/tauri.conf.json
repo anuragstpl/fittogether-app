@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FitTogether",
+  "version": "1.0.0",
+  "identifier": "com.anuragstpl.fittogether",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "FitTogether",
+        "width": 400,
+        "height": 860,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://myxeshejmwzcrrgolxer.supabase.co wss://myxeshejmwzcrrgolxer.supabase.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "HealthcareAndFitness",
+    "shortDescription": "Get fit with friends",
+    "android": {
+      "minSdkVersion": 26,
+      "versionCode": 26123008
+    },
+    "iOS": {
+      "minimumSystemVersion": "15.0",
+      "developmentTeam": "TWNT2B8W54",
+      "bundleVersion": "1.0.26123008"
+    }
+  }
+}
