@@ -177,7 +177,7 @@ pub fn adapt(moves: &[Move], p: &HealthProfile) -> Vec<AdaptedMove> {
             };
             let bad: Vec<Condition> = conds.iter().copied().filter(|&c| unsuitable(e, c)).collect();
             if bad.is_empty() {
-                return AdaptedMove { name: e.name.into(), dose: m.dose.clone(), swapped_from: None, because: None, how: e.how.to_vec() };
+                return AdaptedMove { name: m.name.clone(), dose: m.dose.clone(), swapped_from: None, because: None, how: e.how.to_vec() };
             }
             let swap = alternatives(e.name)
                 .iter()
@@ -187,7 +187,7 @@ pub fn adapt(moves: &[Move], p: &HealthProfile) -> Vec<AdaptedMove> {
             AdaptedMove {
                 name: swap.name.into(),
                 dose: m.dose.clone(),
-                swapped_from: Some(e.name.into()),
+                swapped_from: Some(m.name.clone()),
                 because: Some(join_reasons(&bad)),
                 how: swap.how.to_vec(),
             }
