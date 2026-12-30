@@ -1,5 +1,6 @@
 // The four main tabs with the bottom navigation.
 import { register, state } from "../state";
+import { screenView } from "../analytics";
 import { $$, icon } from "../ui";
 import { bindCrew, loadCrew, renderCrew } from "./crew";
 import { bindForYou, loadForYou, renderForYou } from "./foryou";
@@ -53,6 +54,7 @@ register("tabs", (arg) => {
         self.bind!(r);
       };
       bindBody(r);
+      screenView(tab);
       $$(r, "[data-nav]").forEach((b) => b.addEventListener("click", () => go(b.dataset.nav!)));
     },
   };

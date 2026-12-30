@@ -4,6 +4,7 @@ import { createClient, type Session, type User } from "@supabase/supabase-js";
 import { AUTH_REDIRECT, SUPABASE_KEY, SUPABASE_URL } from "./config";
 import type { Health } from "./core";
 import { kit, onMobile, platform } from "./native";
+import { track } from "./analytics";
 
 export const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
@@ -242,6 +243,7 @@ export async function myGoals(): Promise<Goal[]> {
 export async function saveGoal(g: Goal): Promise<void> {
   const u = await user();
   must(await sb.from("goals").upsert({ ...g, user_id: u!.id }));
+  if (!g.id) track("goal_created");
 }
 export async function deleteGoal(id: string): Promise<void> {
   must(await sb.from("goals").delete().eq("id", id));
@@ -255,7 +257,9 @@ export async function myCrews(): Promise<Crew[]> {
   return rows.map((r) => r.crews).filter(Boolean);
 }
 export async function createCrew(name: string): Promise<Crew> {
-  return must(await sb.rpc("create_crew", { crew_name: name })) as Crew;
+  const crew = must(await sb.rpc("create_crew", { crew_name: name })) as Crew;
+  track("crew_created");
+  return crew;
 }
 export async function updateCrew(id: string, patch: Partial<Omit<Crew, "id" | "owner_id" | "invite_code">>): Promise<void> {
   must(await sb.from("crews").update(patch).eq("id", id));
@@ -277,8 +281,10 @@ export async function crewFeed(crew: string): Promise<{ user_id: string; name: s
   return must(await sb.rpc("crew_feed", { crew, max_rows: 10 })) as never;
 }
 export async function cheer(crew: string, to: string, day: string, on: boolean): Promise<void> {
-  if (on) must(await sb.from("cheers").insert({ crew_id: crew, to_id: to, day }));
-  else {
+  if (on) {
+    must(await sb.from("cheers").insert({ crew_id: crew, to_id: to, day }));
+    track("cheer_sent");
+  } else {
     const u = await user();
     must(await sb.from("cheers").delete().eq("crew_id", crew).eq("to_id", to).eq("day", day).eq("from_id", u!.id));
   }
@@ -291,6 +297,7 @@ export async function searchUsers(q: string): Promise<{ id: string; username: st
 }
 export async function inviteUser(crew: string, who: string): Promise<void> {
   must(await sb.rpc("invite_user", { crew, who }));
+  track("invite_sent", { method: "username" });
 }
 export async function inviteEmail(crewId: string, email: string): Promise<{ existing: boolean; code: string }> {
   const { data, error } = await sb.functions.invoke("send-invite", { body: { crewId, email } });
@@ -304,6 +311,7 @@ export async function inviteEmail(crewId: string, email: string): Promise<{ exis
     }
     throw new Error(msg);
   }
+  track("invite_sent", { method: "email" });
   return data as { existing: boolean; code: string };
 }
 export async function crewInvites(crew: string): Promise<Invite[]> {
@@ -316,10 +324,14 @@ export async function invitesForMe(): Promise<Invite[]> {
   return rows.filter((r) => r.inviter_id !== u.id);
 }
 export async function respondInvite(invite: string, accept: boolean): Promise<string> {
-  return must(await sb.rpc("respond_invite", { invite, accept })) as string;
+  const r = must(await sb.rpc("respond_invite", { invite, accept })) as string;
+  if (accept) track("crew_joined", { method: "invite" });
+  return r;
 }
 export async function joinByCode(code: string): Promise<string> {
-  return must(await sb.rpc("join_by_code", { code })) as string;
+  const r = must(await sb.rpc("join_by_code", { code })) as string;
+  track("crew_joined", { method: "code" });
+  return r;
 }
 export async function crewPreview(code: string): Promise<{ id: string; name: string; members: number; plan_name: string | null; faces: { name: string; color: string }[] } | null> {
   return must(await sb.rpc("crew_preview", { code })) as never;
@@ -328,7 +340,9 @@ export async function crewPreview(code: string): Promise<{ id: string; name: str
 // ---- account ---------------------------------------------------------------------------
 
 export async function exportMyData(): Promise<unknown> {
-  return must(await sb.rpc("export_my_data"));
+  const d = must(await sb.rpc("export_my_data"));
+  track("data_exported");
+  return d;
 }
 export async function deleteAccount(): Promise<void> {
   const { error } = await sb.functions.invoke("delete-account", { body: {} });

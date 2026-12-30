@@ -2,6 +2,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/bricolage-grotesque";
 import "./styles.css";
 import { setupChrome } from "./native";
+import { initAnalytics } from "./analytics";
 import { boot, loadAll, syncSteps } from "./flow";
 import { refresh, state, topName } from "./state";
 import { sb } from "./supa";
@@ -15,6 +16,7 @@ import "./screens/me";
 
 async function start(): Promise<void> {
   await setupChrome();
+  initAnalytics();
   document.getElementById("app")!.innerHTML = `<div class="center" style="position:absolute;inset:0"><div class="spinner" aria-label="Loading"></div></div>`;
   await boot();
   document.querySelector("#app > .center")?.remove();

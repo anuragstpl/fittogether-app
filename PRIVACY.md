@@ -18,6 +18,12 @@ is published on Google Play and the App Store by AIPATH DIGINEXT PRIVATE LIMITED
 - **Plans and goals** you set, crews you create or join, invites and cheers.
 - **Steps:** with your permission, the app reads today's step count from your phone's motion
   sensor. It does not read location.
+- **Usage stats** (from version 1.0.1 on Android and iPhone): which screens you open and when
+  you use a feature, such as finishing a workout or sending an invite, with the app version
+  and the kind of phone. Sent to Google Analytics for Firebase under a random app-install ID,
+  never with your name, email, username or any health, weight or log details, and never with
+  an advertising ID. Used only to see which parts of the app get used so we can improve them.
+  It is on by default and you can turn it off under Profile > Share usage stats.
 
 ## Who can see what
 
@@ -33,7 +39,7 @@ is published on Google Play and the App Store by AIPATH DIGINEXT PRIVATE LIMITED
 Your data is stored with Supabase (our database and sign-in provider) on servers in the
 United States. Email codes and invites are sent through our email provider. Subscriptions are
 handled by Google Play or the App Store; we receive a purchase confirmation, not your
-payment details.
+payment details. Usage stats are processed by Google (Firebase), which keeps the detailed records for two months.
 
 ## Your choices
 
@@ -41,6 +47,7 @@ payment details.
 - **Delete your account:** Profile > Delete my account removes your account, health profile,
   logs, goals and memberships. Crews you run pass to their longest-standing member.
 - **Turn off sharing** at any time with the switches under Profile.
+- **Turn off usage stats** at any time with Profile > Share usage stats.
 
 ## Children
 

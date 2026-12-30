@@ -295,6 +295,42 @@
       "type": "string",
       "oneOf": [
         {
+          "description": "Enables the analytics_consent command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-analytics-consent",
+          "markdownDescription": "Enables the analytics_consent command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the analytics_consent command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-analytics-consent",
+          "markdownDescription": "Denies the analytics_consent command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the analytics_event command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-analytics-event",
+          "markdownDescription": "Enables the analytics_event command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the analytics_event command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-analytics-event",
+          "markdownDescription": "Denies the analytics_event command without any pre-configured scope."
+        },
+        {
+          "description": "Enables the analytics_screen command without any pre-configured scope.",
+          "type": "string",
+          "const": "allow-analytics-screen",
+          "markdownDescription": "Enables the analytics_screen command without any pre-configured scope."
+        },
+        {
+          "description": "Denies the analytics_screen command without any pre-configured scope.",
+          "type": "string",
+          "const": "deny-analytics-screen",
+          "markdownDescription": "Denies the analytics_screen command without any pre-configured scope."
+        },
+        {
           "description": "Enables the apple_button command without any pre-configured scope.",
           "type": "string",
           "const": "allow-apple-button",
@@ -487,10 +523,10 @@
           "markdownDescription": "Denies the steps_today command without any pre-configured scope."
         },
         {
-          "description": "Everything the app's screens need from the native side\n#### This default permission set includes:\n\n- `allow-get-layout`\n- `allow-set-system-bars`\n- `allow-keep-awake`\n- `allow-request-review`\n- `allow-device-info`\n- `allow-share-text`\n- `allow-open-settings`\n- `allow-auth-session`\n- `allow-apple-sign-in`\n- `allow-apple-button`\n- `allow-steps-today`\n- `allow-billing-products`\n- `allow-billing-purchase`\n- `allow-billing-restore`\n- `allow-register-listener`\n- `allow-remove-listener`",
+          "description": "Everything the app's screens need from the native side\n#### This default permission set includes:\n\n- `allow-get-layout`\n- `allow-set-system-bars`\n- `allow-keep-awake`\n- `allow-request-review`\n- `allow-device-info`\n- `allow-share-text`\n- `allow-open-settings`\n- `allow-auth-session`\n- `allow-apple-sign-in`\n- `allow-apple-button`\n- `allow-steps-today`\n- `allow-analytics-event`\n- `allow-analytics-screen`\n- `allow-analytics-consent`\n- `allow-billing-products`\n- `allow-billing-purchase`\n- `allow-billing-restore`\n- `allow-register-listener`\n- `allow-remove-listener`",
           "type": "string",
           "const": "default",
-          "markdownDescription": "Everything the app's screens need from the native side\n#### This default permission set includes:\n\n- `allow-get-layout`\n- `allow-set-system-bars`\n- `allow-keep-awake`\n- `allow-request-review`\n- `allow-device-info`\n- `allow-share-text`\n- `allow-open-settings`\n- `allow-auth-session`\n- `allow-apple-sign-in`\n- `allow-apple-button`\n- `allow-steps-today`\n- `allow-billing-products`\n- `allow-billing-purchase`\n- `allow-billing-restore`\n- `allow-register-listener`\n- `allow-remove-listener`"
+          "markdownDescription": "Everything the app's screens need from the native side\n#### This default permission set includes:\n\n- `allow-get-layout`\n- `allow-set-system-bars`\n- `allow-keep-awake`\n- `allow-request-review`\n- `allow-device-info`\n- `allow-share-text`\n- `allow-open-settings`\n- `allow-auth-session`\n- `allow-apple-sign-in`\n- `allow-apple-button`\n- `allow-steps-today`\n- `allow-analytics-event`\n- `allow-analytics-screen`\n- `allow-analytics-consent`\n- `allow-billing-products`\n- `allow-billing-purchase`\n- `allow-billing-restore`\n- `allow-register-listener`\n- `allow-remove-listener`"
         }
       ]
     }

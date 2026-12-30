@@ -1,6 +1,7 @@
 // The workout player and "Log today".
 import { advice, type AdaptedMove } from "../core";
 import { keepAwake, setBars } from "../native";
+import { track } from "../analytics";
 import { blankHealth, close, currentCrew, mySession, register, state } from "../state";
 import { crewToday, saveLog, saveWeight, words } from "../supa";
 import { $, $$, busy, esc, icon, ring, shortDate, today, toast } from "../ui";
@@ -32,6 +33,7 @@ register("workout", () => {
   let running = false;
   let tick = 0;
   let started = Date.now();
+  track("workout_start");
   let partner = "";
   const log = state.log!;
 
@@ -122,6 +124,7 @@ register("workout", () => {
         }
         await saveLog(log).catch((e) => toast(words(e)));
         if (all) {
+          track("workout_complete");
           clearInterval(tick);
           close();
           toast("Workout done. Your crew can cheer you now!", 3500);
@@ -248,6 +251,7 @@ register("log", () => {
           const st = parseInt($<HTMLInputElement>(r, "#steps").value, 10);
           if (st >= 0 && st <= 200000) log.steps = st;
           await saveLog(log);
+          track("log_saved");
           const w = parseFloat($<HTMLInputElement>(r, "#weight").value);
           if (w > 0) {
             const kg = (state.profile?.units ?? "metric") === "metric" ? w : w / 2.20462;

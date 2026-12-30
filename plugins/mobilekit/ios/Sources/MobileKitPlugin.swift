@@ -1,5 +1,7 @@
 import AuthenticationServices
 import CoreMotion
+import FirebaseAnalytics
+import FirebaseCore
 import StoreKit
 import SwiftRs
 import Tauri
@@ -35,6 +37,19 @@ class AppleButtonArgs: Decodable {
   let width: Double?
   let height: Double?
   let radius: Double?
+}
+
+class AnalyticsEventArgs: Decodable {
+  let name: String
+  let params: [String: String]?
+}
+
+class AnalyticsScreenArgs: Decodable {
+  let name: String
+}
+
+class AnalyticsConsentArgs: Decodable {
+  let enabled: Bool
 }
 
 struct Tapped: Encodable {}
@@ -118,6 +133,13 @@ class MobileKitPlugin: Plugin, ASWebAuthenticationPresentationContextProviding,
 
   @objc public override func load(webview: WKWebView) {
     self.webView = webview
+    // Anonymous usage stats. Firebase reads GoogleService-Info.plist from the app bundle; the
+    // app's Info.plist turns off IDFV, ad signals and ad-network registration.
+    if FirebaseApp.app() == nil,
+      Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil
+    {
+      FirebaseApp.configure()
+    }
     // Renewals and purchases made on another device arrive here; finish them so StoreKit
     // stops re-sending them. The app checks Pro with the server on the next restore.
     updates = Task.detached {
@@ -143,6 +165,30 @@ class MobileKitPlugin: Plugin, ASWebAuthenticationPresentationContextProviding,
 
   func sendLayout() {
     try? trigger("layout", data: layout())
+  }
+
+  // ---- Usage stats ----------------------------------------------------------------------
+
+  @objc public func analyticsEvent(_ invoke: Invoke) throws {
+    let args = try invoke.parseArgs(AnalyticsEventArgs.self)
+    if FirebaseApp.app() != nil { Analytics.logEvent(args.name, parameters: args.params.map { $0 as [String: Any] }) }
+    invoke.resolve()
+  }
+
+  @objc public func analyticsScreen(_ invoke: Invoke) throws {
+    let args = try invoke.parseArgs(AnalyticsScreenArgs.self)
+    if FirebaseApp.app() != nil {
+      Analytics.logEvent(
+        AnalyticsEventScreenView,
+        parameters: [AnalyticsParameterScreenName: args.name, AnalyticsParameterScreenClass: args.name])
+    }
+    invoke.resolve()
+  }
+
+  @objc public func analyticsConsent(_ invoke: Invoke) throws {
+    let args = try invoke.parseArgs(AnalyticsConsentArgs.self)
+    if FirebaseApp.app() != nil { Analytics.setAnalyticsCollectionEnabled(args.enabled) }
+    invoke.resolve()
   }
 
   @objc public func getLayout(_ invoke: Invoke) {

@@ -7,6 +7,7 @@
 #
 require 'yaml'
 require 'json'
+require 'fileutils'
 
 path = ARGV[0] || File.join(__dir__, '..', 'src-tauri', 'gen', 'apple', 'project.yml')
 spec = YAML.load_file(path)
@@ -35,6 +36,20 @@ target['dependencies'] ||= []
   dep = { 'sdk' => fw }
   target['dependencies'] << dep unless target['dependencies'].include?(dep)
 end
+
+# Firebase Analytics (usage stats): its config file goes in the app bundle, and its static
+# library needs -ObjC so its Objective-C categories are linked.
+fb = File.join(__dir__, '..', 'src-tauri', 'firebase', 'GoogleService-Info.plist')
+if File.exist?(fb)
+  FileUtils.cp(fb, File.join(File.dirname(path), 'GoogleService-Info.plist'))
+  target['sources'] ||= []
+  res = { 'path' => 'GoogleService-Info.plist', 'buildPhase' => 'resources' }
+  target['sources'] << res unless target['sources'].include?(res)
+end
+flags = Array(target['settings']['base']['OTHER_LDFLAGS'] || ['$(inherited)'])
+flags = flags.flat_map { |f| f.to_s.split(' ') }
+flags << '-ObjC' unless flags.include?('-ObjC')
+target['settings']['base']['OTHER_LDFLAGS'] = flags.join(' ')
 
 File.write(path, spec.to_yaml)
 puts "App Store settings and Sign in with Apple added to #{name}"

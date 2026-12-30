@@ -15,6 +15,9 @@ Everything the app's screens need from the native side
 - `allow-apple-sign-in`
 - `allow-apple-button`
 - `allow-steps-today`
+- `allow-analytics-event`
+- `allow-analytics-screen`
+- `allow-analytics-consent`
 - `allow-billing-products`
 - `allow-billing-purchase`
 - `allow-billing-restore`
@@ -29,6 +32,84 @@ Everything the app's screens need from the native side
 <th>Description</th>
 </tr>
 
+
+<tr>
+<td>
+
+`mobilekit:allow-analytics-consent`
+
+</td>
+<td>
+
+Enables the analytics_consent command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`mobilekit:deny-analytics-consent`
+
+</td>
+<td>
+
+Denies the analytics_consent command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`mobilekit:allow-analytics-event`
+
+</td>
+<td>
+
+Enables the analytics_event command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`mobilekit:deny-analytics-event`
+
+</td>
+<td>
+
+Denies the analytics_event command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`mobilekit:allow-analytics-screen`
+
+</td>
+<td>
+
+Enables the analytics_screen command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`mobilekit:deny-analytics-screen`
+
+</td>
+<td>
+
+Denies the analytics_screen command without any pre-configured scope.
+
+</td>
+</tr>
 
 <tr>
 <td>

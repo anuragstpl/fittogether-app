@@ -4,6 +4,7 @@ import { adapt, templateWeek } from "./core";
 import type { Crew, Log, PlanRef, Profile } from "./supa";
 import { daysBetween, today, weekday } from "./ui";
 import { PRO_ON_SALE } from "./config";
+import { screenView } from "./analytics";
 
 export const state = {
   email: "",
@@ -99,6 +100,7 @@ async function mount(name: string, arg?: unknown): Promise<Entry> {
   el.innerHTML = await screen.render();
   document.getElementById("app")!.appendChild(el);
   await screen.bind?.(el);
+  if (name !== "tabs") screenView(name);
   return { name, arg, screen, el };
 }
 

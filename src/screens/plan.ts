@@ -1,6 +1,7 @@
 // Plan: the week's routine (shared with the crew or your own) and your goals; starting a plan.
 import { adapt, templates, templateWeek, type Template } from "../core";
 import { activePlan, blankHealth, close, currentCrew, open, planWeek, refresh, register, state } from "../state";
+import { track } from "../analytics";
 import { deleteGoal, myGoals, saveGoal, saveProfile, updateCrew, words, type Goal, type PlanRef } from "../supa";
 import { $, $$, addDays, busy, DOW, esc, icon, monday, parseDay, sheet, today, toast, weekday } from "../ui";
 
@@ -139,6 +140,7 @@ async function savePlan(plan: PlanRef, shared: boolean): Promise<void> {
     crew.plan = plan;
   } else {
     await saveProfile({ plan });
+    track("plan_chosen");
     state.profile!.plan = plan;
   }
 }
@@ -236,6 +238,7 @@ register("newplan", () => {
             crew.plan = plan;
           }
           await saveProfile({ plan });
+          track("plan_chosen");
           state.profile!.plan = plan;
           close();
           toast(`${t.name} starts ${start === monday(d) ? "this week" : "next Monday"}`);

@@ -4,6 +4,7 @@ import { onMobile, stepsToday } from "./native";
 import { blankHealth, root, state } from "./state";
 import { emptyLog, invitesForMe, myCrews, myHealth, myLogs, myProfile, saveLog, saveProfile, session } from "./supa";
 import { today } from "./ui";
+import { track } from "./analytics";
 
 export async function loadAll(): Promise<void> {
   const [profile, health, crews] = await Promise.all([myProfile(), myHealth(), myCrews()]);
@@ -36,6 +37,7 @@ export async function syncSteps(): Promise<boolean> {
 
 export async function afterSignIn(givenName?: string): Promise<void> {
   await loadAll();
+  track(state.profile?.onboarded ? "login" : "sign_up");
   if (givenName && !state.profile!.display_name) {
     await saveProfile({ display_name: givenName });
     state.profile!.display_name = givenName;

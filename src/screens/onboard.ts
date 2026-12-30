@@ -1,6 +1,7 @@
 // First run: your name and username, your health profile, then your goals.
 import { ALLERGENS, CONDITIONS, DIETS, waterTarget, type Allergen, type Condition, type Diet, type Health } from "../core";
 import { blankHealth, close, register, root, state } from "../state";
+import { track } from "../analytics";
 import { saveGoal, saveHealth, saveProfile, usernameFree, words, type PlanRef } from "../supa";
 import { $, $$, busy, esc, icon, toast, today, monday, addDays, weekday } from "../ui";
 
@@ -243,6 +244,7 @@ register("goals", () => {
           }));
           for (const g of goals) await saveGoal(g);
           await saveProfile({ plan, onboarded: true });
+          track("onboarding_done");
           Object.assign(state.profile!, { plan, onboarded: true });
           localStorage.setItem("ft-minutes", String(mins));
           await root("tabs");

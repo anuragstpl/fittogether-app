@@ -10,6 +10,7 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -41,6 +42,7 @@ import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.google.android.play.core.review.ReviewManagerFactory
+import com.google.firebase.analytics.FirebaseAnalytics
 import java.time.LocalDate
 
 @InvokeArg
@@ -63,6 +65,22 @@ class ShareTextArgs {
 class AuthArgs {
     var url: String = ""
     var scheme: String = "fittogether"
+}
+
+@InvokeArg
+class AnalyticsEventArgs {
+    var name: String = ""
+    var params: Map<String, String> = mapOf()
+}
+
+@InvokeArg
+class AnalyticsScreenArgs {
+    var name: String = ""
+}
+
+@InvokeArg
+class AnalyticsConsentArgs {
+    var enabled: Boolean = true
 }
 
 @InvokeArg
@@ -90,6 +108,9 @@ class MobileKitPlugin(private val activity: Activity) : Plugin(activity) {
     private var insetTop = 0
     private var insetBottom = 0
 
+    /** Anonymous usage stats (Firebase Analytics). No advertising ID: see the manifest. */
+    private val analytics: FirebaseAnalytics by lazy { FirebaseAnalytics.getInstance(activity) }
+
     private val density: Float
         get() = activity.resources.displayMetrics.density
 
@@ -103,6 +124,35 @@ class MobileKitPlugin(private val activity: Activity) : Plugin(activity) {
             pendingAuth = null
             inv.resolve(JSObject().apply { put("url", url) })
         }
+    }
+
+    // ---- Usage stats -------------------------------------------------------------------
+
+    @Command
+    fun analyticsEvent(invoke: Invoke) {
+        val args = invoke.parseArgs(AnalyticsEventArgs::class.java)
+        if (args.name.isEmpty()) return invoke.reject("name required")
+        val b = Bundle()
+        args.params.forEach { (k, v) -> b.putString(k, v) }
+        analytics.logEvent(args.name, b)
+        invoke.resolve()
+    }
+
+    @Command
+    fun analyticsScreen(invoke: Invoke) {
+        val args = invoke.parseArgs(AnalyticsScreenArgs::class.java)
+        analytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, Bundle().apply {
+            putString(FirebaseAnalytics.Param.SCREEN_NAME, args.name)
+            putString(FirebaseAnalytics.Param.SCREEN_CLASS, args.name)
+        })
+        invoke.resolve()
+    }
+
+    @Command
+    fun analyticsConsent(invoke: Invoke) {
+        val args = invoke.parseArgs(AnalyticsConsentArgs::class.java)
+        analytics.setAnalyticsCollectionEnabled(args.enabled)
+        invoke.resolve()
     }
 
     override fun load(webView: WebView) {

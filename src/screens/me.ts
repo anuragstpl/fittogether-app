@@ -3,6 +3,7 @@ import { isPermissionGranted, requestPermission, Schedule, sendNotification, can
 import { PRO_PLANS, PRO_PRODUCT, IOS_PRO_IDS, FREE_LIMITS, PRO_ON_SALE } from "../config";
 import { streak, totals, weeklyMinutes, type DayLog } from "../core";
 import { kit, onMobile, platform, shareText } from "../native";
+import { setUsageStats, usageStatsOn } from "../analytics";
 import { close, isPro, open, refresh, register, root, state } from "../state";
 import { deleteAccount, exportMyData, myGoals, myLogs, saveProfile, sb, setPassword, signOut, weights, words, type Log } from "../supa";
 import { $, $$, addDays, avatar, busy, confirmSheet, esc, icon, monday, sheet, shortDate, today, toast } from "../ui";
@@ -119,6 +120,9 @@ register("profile", () => ({
           ${sw("share_steps", "Steps & water")}
           <div class="row"><span class="grow" style="font-size:15px;font-weight:600">Health details & weight</span><span class="small muted" style="display:inline-flex;gap:5px;align-items:center;font-weight:700">${icon.lock}Never shared</span></div>
         </section>
+        ${onMobile ? `<section class="card list">
+          <div class="row"><span class="grow"><span class="row-title" style="font-weight:600">Share usage stats</span><span class="row-sub" style="display:block">Which screens and features get used, without your name or health details. Helps us improve FitTogether.</span></span><button class="switch" role="switch" id="usage" aria-checked="${usageStatsOn()}" aria-label="Share usage stats"></button></div>
+        </section>` : ""}
         <section class="card list">
           <button class="row" id="health" style="min-height:56px"><span class="grow"><span class="row-title" style="font-weight:600">Health profile</span><span class="row-sub" style="display:block">${esc(healthLine)}</span></span>${icon.next}</button>
           <button class="row" id="you"><span class="grow" style="font-size:15px;font-weight:600">Name, username & colour</span>${icon.next}</button>
@@ -170,6 +174,13 @@ register("profile", () => ({
         }, words),
       ),
     );
+    r.querySelector("#usage")?.addEventListener("click", (e) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      const v = b.getAttribute("aria-checked") !== "true";
+      b.setAttribute("aria-checked", String(v));
+      void setUsageStats(v);
+      toast(v ? "Thanks, usage stats are on" : "Usage stats are off");
+    });
     $<HTMLInputElement>(r, "#remind").addEventListener("change", (e) =>
       busy(null, async () => {
         const v = (e.target as HTMLInputElement).value || null;
