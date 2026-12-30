@@ -35,6 +35,8 @@ class ProductsArgs: Decodable {
 class PurchaseArgs: Decodable {
   let id: String
   let basePlan: String?
+  /// The signed-in user's id, sent to Apple as the appAccountToken; the server checks it.
+  let account: String?
 }
 
 struct DeviceInfo: Encodable {
@@ -352,11 +354,13 @@ class MobileKitPlugin: Plugin, ASWebAuthenticationPresentationContextProviding,
           invoke.reject("This plan isn't available in your App Store yet")
           return
         }
+        var options: Set<Product.PurchaseOption> = []
+        if let a = args.account, let token = UUID(uuidString: a) { options.insert(.appAccountToken(token)) }
         let result: Product.PurchaseResult
         if #available(iOS 17.0, *), let scene = await MainActor.run(body: { self.window().windowScene }) {
-          result = try await product.purchase(confirmIn: scene)
+          result = try await product.purchase(confirmIn: scene, options: options)
         } else {
-          result = try await product.purchase()
+          result = try await product.purchase(options: options)
         }
         switch result {
         case .success(let verification):

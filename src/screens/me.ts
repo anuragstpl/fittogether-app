@@ -261,17 +261,20 @@ register("pro", () => {
       const finish = async (receipt: unknown) => {
         const { data, error } = await sb.functions.invoke("verify-purchase", { body: { platform, receipt } });
         if (error) throw error;
-        if ((data as { pro_until?: string }).pro_until) {
-          state.profile!.pro_until = (data as { pro_until: string }).pro_until;
+        const res = data as { pro_until: string | null; pending?: boolean; problems?: string[] };
+        state.profile!.pro_until = res.pro_until;
+        if (res.pro_until) {
           toast("Welcome to Pro!");
           close();
-        } else toast("We couldn't confirm the purchase yet. Try Restore in a minute.");
+        } else if (res.problems?.length) toast(res.problems[0], 4000);
+        else if (res.pending) toast("Thanks! Pro turns on once the store confirms your purchase. Tap Restore in a few minutes.", 4500);
+        else toast("We couldn't confirm the purchase yet. Tap Restore in a minute.");
       };
       $(r, "#buy").addEventListener("click", (e) =>
         busy(e.currentTarget as HTMLButtonElement, async () => {
           if (isPro()) return close();
           if (!onMobile) return toast("Subscribe in the FitTogether app on your phone");
-          const res = await kit<{ purchases: unknown[] }>("billing_purchase", platform === "ios" ? { id: IOS_PRO_IDS[choice] } : { id: PRO_PRODUCT, basePlan: PRO_PLANS[choice] });
+          const res = await kit<{ purchases: unknown[] }>("billing_purchase", platform === "ios" ? { id: IOS_PRO_IDS[choice], account: state.profile!.id } : { id: PRO_PRODUCT, basePlan: PRO_PLANS[choice], account: state.profile!.id });
           await finish(res);
         }, (err) => (String(err).includes("cancelled") ? "Purchase cancelled" : words(err))),
       );

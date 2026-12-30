@@ -74,6 +74,9 @@ class ProductsArgs {
 class PurchaseArgs {
     var id: String = ""
     var basePlan: String = ""
+    /** The signed-in user's id: Google returns it with the purchase, so the server can check
+     *  that a subscription is claimed by the account that bought it. */
+    var account: String = ""
 }
 
 /**
@@ -393,9 +396,11 @@ class MobileKitPlugin(private val activity: Activity) : Plugin(activity) {
                 invoke.reject("That plan is not available")
                 return@withBilling
             }
-            val params = BillingFlowParams.newBuilder().setProductDetailsParamsList(
+            val builder = BillingFlowParams.newBuilder().setProductDetailsParamsList(
                 listOf(BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(p).setOfferToken(offer.offerToken).build())
-            ).build()
+            )
+            if (args.account.isNotBlank()) builder.setObfuscatedAccountId(args.account.take(64))
+            val params = builder.build()
             activity.runOnUiThread {
                 pendingPurchase = invoke
                 val r = client.launchBillingFlow(activity, params)
