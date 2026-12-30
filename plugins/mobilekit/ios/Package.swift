@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "tauri-plugin-mobilekit",
     platforms: [
-        .macOS(.v10_13),
+        .macOS(.v11),
         .iOS(.v15),
     ],
     products: [
