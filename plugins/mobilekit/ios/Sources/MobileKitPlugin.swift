@@ -28,6 +28,17 @@ class AppleArgs: Decodable {
   let nonce: String
 }
 
+class AppleButtonArgs: Decodable {
+  let show: Bool
+  let x: Double?
+  let y: Double?
+  let width: Double?
+  let height: Double?
+  let radius: Double?
+}
+
+struct Tapped: Encodable {}
+
 class ProductsArgs: Decodable {
   let ids: [String]
 }
@@ -99,6 +110,7 @@ class MobileKitPlugin: Plugin, ASWebAuthenticationPresentationContextProviding,
   ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding
 {
   weak var webView: WKWebView?
+  var appleButtonView: ASAuthorizationAppleIDButton?
   var authSession: ASWebAuthenticationSession?
   var appleInvoke: Invoke?
   let pedometer = CMPedometer()
@@ -249,6 +261,37 @@ class MobileKitPlugin: Plugin, ASWebAuthenticationPresentationContextProviding,
       self.appleInvoke = invoke
       c.performRequests()
     }
+  }
+
+  /// Apple's own "Continue with Apple" button, drawn by iOS over the web page at the place the
+  /// welcome screen keeps free for it (Apple asks apps to use its button). A tap is sent to the
+  /// page as an `appleButton` event; the page then calls apple_sign_in.
+  @objc public func appleButton(_ invoke: Invoke) throws {
+    let args = try invoke.parseArgs(AppleButtonArgs.self)
+    DispatchQueue.main.async {
+      guard args.show, let webView = self.webView else {
+        self.appleButtonView?.removeFromSuperview()
+        self.appleButtonView = nil
+        invoke.resolve()
+        return
+      }
+      let b: ASAuthorizationAppleIDButton
+      if let existing = self.appleButtonView {
+        b = existing
+      } else {
+        b = ASAuthorizationAppleIDButton(authorizationButtonType: .continue, authorizationButtonStyle: .whiteOutline)
+        b.addTarget(self, action: #selector(self.appleButtonTapped), for: .touchUpInside)
+        webView.addSubview(b)
+        self.appleButtonView = b
+      }
+      b.cornerRadius = CGFloat(args.radius ?? 14)
+      b.frame = CGRect(x: args.x ?? 0, y: args.y ?? 0, width: args.width ?? 300, height: args.height ?? 50)
+      invoke.resolve()
+    }
+  }
+
+  @objc func appleButtonTapped() {
+    try? trigger("appleButton", data: Tapped())
   }
 
   func authorizationController(

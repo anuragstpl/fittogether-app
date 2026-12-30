@@ -10,6 +10,7 @@ permissions = [
   "allow-open-settings",
   "allow-auth-session",
   "allow-apple-sign-in",
+  "allow-apple-button",
   "allow-steps-today",
   "allow-billing-products",
   "allow-billing-purchase",

@@ -13,6 +13,7 @@ Everything the app's screens need from the native side
 - `allow-open-settings`
 - `allow-auth-session`
 - `allow-apple-sign-in`
+- `allow-apple-button`
 - `allow-steps-today`
 - `allow-billing-products`
 - `allow-billing-purchase`
@@ -28,6 +29,32 @@ Everything the app's screens need from the native side
 <th>Description</th>
 </tr>
 
+
+<tr>
+<td>
+
+`mobilekit:allow-apple-button`
+
+</td>
+<td>
+
+Enables the apple_button command without any pre-configured scope.
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+`mobilekit:deny-apple-button`
+
+</td>
+<td>
+
+Denies the apple_button command without any pre-configured scope.
+
+</td>
+</tr>
 
 <tr>
 <td>

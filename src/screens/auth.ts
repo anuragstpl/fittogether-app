@@ -1,6 +1,7 @@
 // Welcome, the 6-digit email code, password sign-in, and Google / Apple.
 import { SIGN_IN } from "../config";
-import { platform } from "../native";
+import { addPluginListener } from "@tauri-apps/api/core";
+import { kit, onMobile, platform } from "../native";
 import { state, open, register } from "../state";
 import { appleSignIn, googleSignIn, passwordSignIn, passwordSignUp, resetPassword, sendCode, verifyCode, words } from "../supa";
 import { $, $$, busy, esc, icon, logo, sheet, toast } from "../ui";
@@ -33,7 +34,7 @@ register("welcome", () => ({
         SIGN_IN.google || (SIGN_IN.apple && platform === "ios")
           ? `<div style="display:flex;align-items:center;gap:12px;color:var(--muted2);font-size:13px;margin:4px 0"><span style="flex:1;height:1px;background:#e5ddd0"></span>or continue with<span style="flex:1;height:1px;background:#e5ddd0"></span></div>
              <div style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px">
-               ${SIGN_IN.apple && platform === "ios" ? `<button class="btn outline" id="apple" style="height:50px">Apple</button>` : ""}
+               ${SIGN_IN.apple && platform === "ios" ? `<div id="apple" style="height:50px;border-radius:14px" aria-label="Continue with Apple"></div>` : ""}
                ${SIGN_IN.google ? `<button class="btn outline" id="google" style="height:50px">Google</button>` : ""}
              </div>`
           : ""
@@ -56,13 +57,63 @@ register("welcome", () => ({
       await googleSignIn();
       await afterSignIn();
     }, words));
-    $(root, "#apple")?.addEventListener("click", (e) => busy(e.currentTarget as HTMLButtonElement, async () => {
-      const r = await appleSignIn();
-      await afterSignIn(r.givenName);
-    }, words));
+    const slot = root.querySelector<HTMLElement>("#apple");
+    if (slot && onMobile) placeAppleButton(slot);
     $(root, "#pw")?.addEventListener("click", () => passwordSheet(email.value.trim()));
   },
 }));
+
+/** Apple's own button (drawn by iOS) sits over the empty slot on the welcome screen. It hides
+ *  while the keyboard or a sheet is up and goes away when the screen does. */
+function placeAppleButton(slot: HTMLElement): void {
+  let shown = false;
+  let signingIn = false;
+  const app = document.getElementById("app")!;
+  const place = () => {
+    if (!document.contains(slot)) {
+      stop();
+      return;
+    }
+    const covered = !!app.querySelector(".sheet") || document.activeElement?.tagName === "INPUT" || signingIn;
+    const r = slot.getBoundingClientRect();
+    const show = !covered && r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+    if (!show && !shown) return;
+    shown = show;
+    kit("apple_button", show ? { show, x: r.left, y: r.top, width: r.width, height: r.height, radius: 14 } : { show: false }).catch(() => {});
+  };
+  const observer = new MutationObserver(() => requestAnimationFrame(place));
+  observer.observe(app, { childList: true, subtree: true });
+  const onFocus = () => setTimeout(place, 50);
+  addEventListener("resize", place);
+  document.addEventListener("focusin", onFocus);
+  document.addEventListener("focusout", onFocus);
+  slot.closest(".scroll")?.addEventListener("scroll", place, { passive: true });
+  let unlisten: (() => void) | null = null;
+  void addPluginListener("mobilekit", "appleButton", async () => {
+    if (signingIn) return;
+    signingIn = true;
+    place();
+    try {
+      const r = await appleSignIn();
+      await afterSignIn(r.givenName);
+    } catch (e) {
+      if (!String(e).includes("cancelled")) toast(words(e));
+    } finally {
+      signingIn = false;
+      place();
+    }
+  }).then((l) => (unlisten = () => void l.unregister()));
+  function stop() {
+    observer.disconnect();
+    removeEventListener("resize", place);
+    document.removeEventListener("focusin", onFocus);
+    document.removeEventListener("focusout", onFocus);
+    unlisten?.();
+    if (shown) kit("apple_button", { show: false }).catch(() => {});
+    shown = false;
+  }
+  setTimeout(place, 120);
+}
 
 function passwordSheet(prefill: string): void {
   let mode: "in" | "up" = "in";

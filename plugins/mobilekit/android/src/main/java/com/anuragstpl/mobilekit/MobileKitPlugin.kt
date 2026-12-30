@@ -239,6 +239,12 @@ class MobileKitPlugin(private val activity: Activity) : Plugin(activity) {
         invoke.reject("Sign in with Apple is on iPhone only")
     }
 
+    /** iPhone only (Apple's own button); nothing to show on Android. */
+    @Command
+    fun appleButton(invoke: Invoke) {
+        invoke.resolve()
+    }
+
     // ---- Steps -------------------------------------------------------------------------
 
     @Command

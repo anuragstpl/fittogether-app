@@ -11,6 +11,7 @@ const COMMANDS: &[&str] = &[
     "open_settings",
     "auth_session",
     "apple_sign_in",
+    "apple_button",
     "steps_today",
     "billing_products",
     "billing_purchase",
