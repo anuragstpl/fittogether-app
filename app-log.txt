@@ -1,0 +1,574 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-30 01:12:50.608 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x10315d1c0] activating connection: mach=true listener=false peer=false name=com.apple.cfprefsd.daemon
+2026-12-30 01:12:50.612 Df FitTogether[22492:11abf] [com.apple.UserNotifications:Connections] [com.anuragstpl.fittogether] Creating a user notification center
+2026-12-30 01:12:50.615 A  FitTogether[22492:11ad9] (LocationSupport) CL: Sending cached messages to daemon
+2026-12-30 01:12:50.615 Df FitTogether[22492:11abf] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-30 01:12:50.615 Df FitTogether[22492:11ad9] [com.apple.LocationSupport:Connection] {"msg":"Sending cached messages to daemon", "event":activity}
+2026-12-30 01:12:50.617 A  FitTogether[22492:11ada] (LocationSupport) CL: Sending cached messages to daemon
+2026-12-30 01:12:50.618 Df FitTogether[22492:11ada] [com.apple.LocationSupport:Connection] {"msg":"Sending cached messages to daemon", "event":activity}
+2026-12-30 01:12:50.618 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x10315e960] activating connection: mach=true listener=false peer=false name=com.apple.locationd.registration
+2026-12-30 01:12:50.674 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x10315da10] activating connection: mach=true listener=false peer=false name=com.apple.locationd.registration
+2026-12-30 01:12:50.693 A  FitTogether[22492:11adb] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:12:50.696 Df FitTogether[22492:11adc] [com.apple.BoardServices:XPCErrors] [C:1] Alloc com.apple.frontboard.systemappservices
+2026-12-30 01:12:50.697 Df FitTogether[22492:11adc] [com.apple.xpc:connection] [0x1039a03c0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 01:12:50.744 Df FitTogether[22492:11ada] [com.apple.UIKit:BackgroundTask] Creating new assertion because there is no existing background assertion.
+2026-12-30 01:12:50.744 Df FitTogether[22492:11ada] [com.apple.UIKit:BackgroundTask] Creating new background assertion
+2026-12-30 01:12:50.744 Df FitTogether[22492:11ada] [com.apple.UIKit:BackgroundTask] Created new background assertion <BKSProcessAssertion: 0x103164fa0>
+2026-12-30 01:12:50.744 Df FitTogether[22492:11ada] [com.apple.runningboard:connection] Initializing connection
+2026-12-30 01:12:50.744 Df FitTogether[22492:11ada] [com.apple.runningboard:process] Removing all cached process handles
+2026-12-30 01:12:50.745 Df FitTogether[22492:11ada] [com.apple.runningboard:connection] Creating connection to com.apple.runningboard
+2026-12-30 01:12:50.745 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x1039a0500] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-30 01:12:50.745 Df FitTogether[22492:11ade] [com.apple.runningboard:connection] Sending handshake request attempt #1 to server
+2026-12-30 01:12:50.747 Df FitTogether[22492:11ade] [com.apple.runningboard:connection] Handshake succeeded
+2026-12-30 01:12:50.747 Df FitTogether[22492:11ade] [com.apple.runningboard:connection] Identity resolved as app<com.anuragstpl.fittogether((null))>
+2026-12-30 01:12:50.748 A  FitTogether[22492:11ade] (RunningBoardServices) didChangeInheritances
+2026-12-30 01:12:50.750 Df FitTogether[22492:11ada] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x103164fa0>
+2026-12-30 01:12:50.757 Df FitTogether[22492:11ada] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x10392cf80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 838 (elapsed = 1).
+2026-12-30 01:12:50.758 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UIApplicationSceneKeyboardSettings on FBSSceneSettings
+2026-12-30 01:12:50.761 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneOcclusionSettings> on FBSSceneSettings
+2026-12-30 01:12:50.762 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneInterfaceProtectionSettings> on FBSSceneSettings
+2026-12-30 01:12:50.762 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferencesHostSettingsExtension on FBSSceneSettings
+2026-12-30 01:12:50.762 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneSafeAreaSettingsExtension on FBSSceneSettings
+2026-12-30 01:12:50.763 Df FitTogether[22492:11abf] [com.apple.UIKit:Application] Deactivation reason added: 10; deactivation reasons: 0 -> 1024; animating application lifecycle event: 0
+2026-12-30 01:12:50.763 Df FitTogether[22492:11abf] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.open
+2026-12-30 01:12:50.765 Df FitTogether[22492:11abf] [com.apple.BoardServices:Injection] activating monitor for service com.apple.frontboard.workspace-service
+2026-12-30 01:12:50.770 Df FitTogether[22492:11abf] [com.apple.FrontBoard:Common] FBSWorkspace registering source: com.apple.frontboard.systemappservices
+2026-12-30 01:12:50.771 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneLayoutPreferenceClientSettingsExtension on FBSSceneClientSettings
+2026-12-30 01:12:50.774 Df FitTogether[22492:11abf] [com.apple.FrontBoard:Common] FBSWorkspace connected to endpoint : <BSServiceConnectionEndpoint: 0x1039d1040; target: com.apple.frontboard.systemappservices; service: com.apple.frontboard.workspace-service>
+2026-12-30 01:12:50.774 Df FitTogether[22492:11abf] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x103984820 com.apple.frontboard.systemappservices> attempting immediate handshake from activate
+2026-12-30 01:12:50.774 Df FitTogether[22492:11abf] [com.apple.FrontBoard:Common] <FBSWorkspaceScenesClient:0x103984820 com.apple.frontboard.systemappservices> sent handshake
+2026-12-30 01:12:50.777 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIHomeAffordanceHostSceneSettings> on FBSSceneSettings
+2026-12-30 01:12:50.780 Df FitTogether[22492:11abf] [com.apple.runningboard:general] Added observer for process assertions expiration warning: <_RBSExpirationWarningClient: 0x1039d1300>
+2026-12-30 01:12:50.782 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISystemShellSceneHostingEnvironmentSettings on FBSSceneSettings
+2026-12-30 01:12:50.782 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneRenderingEnvironmentSettings on FBSSceneSettings
+2026-12-30 01:12:50.787 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneRenderingEnvironmentClientSettings> on FBSSceneClientSettings
+2026-12-30 01:12:50.787 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneTransitioningHostSettings> on FBSSceneSettings
+2026-12-30 01:12:50.791 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneFocusSystemSettings> on FBSSceneSettings
+2026-12-30 01:12:50.796 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationSettingsExtension on FBSSceneSettings
+2026-12-30 01:12:50.797 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneOrientationClientSettingsExtension on FBSSceneClientSettings
+2026-12-30 01:12:50.798 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneWindowingControlClientSettings on FBSSceneClientSettings
+2026-12-30 01:12:50.801 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingContentSizePreferenceClientSettings> on FBSSceneClientSettings
+2026-12-30 01:12:50.805 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension _UISceneHostingTraitCollectionPropagationSettings on FBSSceneSettings
+2026-12-30 01:12:50.817 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationSettings> on FBSSceneSettings
+2026-12-30 01:12:50.826 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingSheetPresentationClientSettings> on FBSSceneClientSettings
+2026-12-30 01:12:50.826 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingEventDeferringSettings> on FBSSceneSettings
+2026-12-30 01:12:50.828 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneSettings
+2026-12-30 01:12:50.831 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <UIKit__UITypedKeyValueSceneSettings> on FBSSceneClientSettings
+2026-12-30 01:12:50.831 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneHostingViewControllerPreferencePropagationClientSettings> on FBSSceneClientSettings
+2026-12-30 01:12:50.833 Df FitTogether[22492:11ada] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneZoomTransitionSettings> on FBSSceneSettings
+2026-12-30 01:12:50.835 Df FitTogether[22492:11adc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneSettingsCore on FBSSceneSettings
+2026-12-30 01:12:50.836 Df FitTogether[22492:11abf] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x1039a0780> for initial
+2026-12-30 01:12:50.836 Df FitTogether[22492:11abf] [com.apple.UIKit:UIScreen] Evaluated capturing state as 0 on <UIScreen: 0x1039a0780> for CADisplay KVO
+2026-12-30 01:12:50.837 Df FitTogether[22492:11abf] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 1, category name = (null)
+2026-12-30 01:12:50.838 Df FitTogether[22492:11adc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneClientSettingsCore on FBSSceneClientSettings
+2026-12-30 01:12:50.838 Df FitTogether[22492:11abf] [com.apple.Accessibility:AXSupportCommon] Read CategoryName: per-app = 0, category name = (null)
+2026-12-30 01:12:50.846 Df FitTogether[22492:11adc] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneSettings setting counterpart class: UIApplicationSceneSettings
+2026-12-30 01:12:50.847 Df FitTogether[22492:11adc] [com.apple.FrontBoard:SceneExtension] UIMutableApplicationSceneClientSettings setting counterpart class: UIApplicationSceneClientSettings
+2026-12-30 01:12:50.847 Df FitTogether[22492:11adc] [com.apple.FrontBoard:SceneExtension] Realizing settings extension FBSSceneTransitionContextCore on FBSSceneTransitionContext
+2026-12-30 01:12:50.959 Df FitTogether[22492:11abf] [com.apple.dt.xctest:Default] Registering for test daemon availability notify post.
+2026-12-30 01:12:50.959 Df FitTogether[22492:11abf] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 01:12:50.959 Df FitTogether[22492:11abf] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 01:12:50.960 Df FitTogether[22492:11abf] [com.apple.dt.xctest:Default] notify_get_state check indicated test daemon not ready.
+2026-12-30 01:12:50.960 Df FitTogether[22492:11abf] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1024 -> 3072; animating application lifecycle event: 0
+2026-12-30 01:12:51.140 Df FitTogether[22492:11abf] (WebKit) 0x10316bd08 - WebsiteDataStore::WebsiteDataStore sessionID=1 identifier=null
+2026-12-30 01:12:51.145 A  FitTogether[22492:11ad9] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-30 01:12:51.145 Df FitTogether[22492:11ad9] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = (null), group_identifier = systemgroup.com.apple.configurationprofiles, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-30 01:12:51.145 A  FitTogether[22492:11ad9] (libsystem_containermanager.dylib) container_query_t
+2026-12-30 01:12:51.145 Df FitTogether[22492:11ad9] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [(null)](0), flags = 900000003
+2026-12-30 01:12:51.165 A  FitTogether[22492:11abf] (TCC) TCCAccessRequest() IPC
+2026-12-30 01:12:51.166 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x1039a3200] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-30 01:12:51.174 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x1039a3200] invalidated after the last release of the connection object
+2026-12-30 01:12:51.176 A  FitTogether[22492:11abf] (TCC) TCCAccessRequest() IPC
+2026-12-30 01:12:51.176 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x1039a3200] activating connection: mach=true listener=false peer=false name=com.apple.tccd
+2026-12-30 01:12:51.182 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x1039a3200] invalidated after the last release of the connection object
+2026-12-30 01:12:51.229 Df FitTogether[22492:11ad9] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-30 01:12:51.229 A  FitTogether[22492:11ad9] (libsystem_containermanager.dylib) container_copy_object
+2026-12-30 01:12:51.229 Df FitTogether[22492:11ad9] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-30 01:12:51.229 Df FitTogether[22492:11ad9] [com.apple.ManagedConfiguration:MC] Got system group container path from MCM for systemgroup.com.apple.configurationprofiles: /Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles
+2026-12-30 01:12:51.252 Df FitTogether[22492:11abf] (WebKit) 0x10f0c40e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled because process swap on navigation is disabled
+2026-12-30 01:12:51.271 Df FitTogether[22492:11abf] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-30 01:12:51.314 Df FitTogether[22492:11ade] [com.apple.xpc:connection] [0x1039a3480] activating connection: mach=true listener=false peer=false name=com.apple.webprivacyd
+2026-12-30 01:12:51.323 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10314a3f8 - PageConfiguration::delaysWebProcessLaunchUntilFirstLoad() -> false because of associated processPool value
+2026-12-30 01:12:51.323 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x103a34008 - WebProcessPool::createWebPage: Not delaying WebProcess launch
+2026-12-30 01:12:51.325 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f0d40c0 - [PID=0] WebProcessProxy::constructor:
+2026-12-30 01:12:51.340 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Bundle/Application/E6E5CD44-4346-4991-8C12-395376983D3B/FitTogether.app'
+2026-12-30 01:12:51.343 Df FitTogether[22492:11ae2] [com.apple.xpc:connection] [0x1039a3700] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-30 01:12:51.360 Df FitTogether[22492:11ad9] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.WebContent instance ID: Optional([_EXExtensionInstanceIdentifier: 39EEFC29-C1C0-4D74-B8BD-42EFE40608B1])
+2026-12-30 01:12:51.367 Df FitTogether[22492:11abf] [com.apple.avkit:AVKit] +[AVPictureInPicturePlatformAdapter isPictureInPictureSupported]_block_invoke isPictureInPictureSupported NO
+2026-12-30 01:12:51.375 Df FitTogether[22492:11abf] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-30 01:12:51.375 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x132c24640] activating connection: mach=true listener=false peer=false name=com.apple.IOSurface.Remote
+2026-12-30 01:12:51.376 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/WebKit/com.anuragstpl.fittogether/WebsiteData/MediaKeys/v1'
+2026-12-30 01:12:51.377 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec0c0 - [PID=0, throttler=0x10f0d4150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-30 01:12:51.382 Df FitTogether[22492:11ade] [com.apple.xpc:connection] [0x132c248c0] activating connection: mach=true listener=false peer=false name=com.apple.accessibility.mediaaccessibilityd
+2026-12-30 01:12:51.392 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::constructor, site isolation enabled 0
+2026-12-30 01:12:51.394 Df FitTogether[22492:11abf] [com.apple.WebKit:Media] PlaybackSessionManagerProxy::PlaybackSessionManagerProxy(2906663760)
+2026-12-30 01:12:51.394 Df FitTogether[22492:11abf] [com.apple.WebKit:Fullscreen] PlaybackSessionManagerProxy::VideoPresentationManagerProxy(2906663760)
+2026-12-30 01:12:51.400 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f0d40c0 - [PID=0] WebProcessProxy::addExistingWebPage: webPage=0x103b60e18, pageProxyID=7, webPageID=8
+2026-12-30 01:12:51.401 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSwapping] 0x10f0c40e0 - [PID=0] WebProcessCache::updateCapacity: Cache is disabled by client
+2026-12-30 01:12:51.402 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/Caches/com.apple.WebKit.GPU'
+2026-12-30 01:12:51.403 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/tmp/com.apple.WebKit.GPU'
+2026-12-30 01:12:51.403 Df FitTogether[22492:11abf] (libMobileGestalt.dylib) No persisted cache on this platform.
+2026-12-30 01:12:51.403 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec120 - [PID=0, throttler=0x10f120270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-30 01:12:51.406 Df FitTogether[22492:11adb] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 1F75520D-BEAF-4B20-B413-998BE3BC6286])
+2026-12-30 01:12:51.411 Df FitTogether[22492:11abf] [com.apple.WebKit:TextInteraction] Conforming to BrowserEngineKit text input protocol
+2026-12-30 01:12:51.434 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::loadRequest:
+2026-12-30 01:12:51.435 Df FitTogether[22492:11abf] [com.apple.runningboard:connection] Creating side-channel connection to com.apple.runningboard
+2026-12-30 01:12:51.435 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x132c25cc0] activating connection: mach=true listener=false peer=false name=com.apple.runningboard
+2026-12-30 01:12:51.436 Df FitTogether[22492:11abf] [com.apple.runningboard:process] Hit the server for a process handle 9d809f9000057dc that resolved to: [app<com.anuragstpl.fittogether((null))>:22492]
+2026-12-30 01:12:51.436 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::WebPageProxy::shouldForceForegroundPriorityForClientNavigation() returns 1 based on PageClient::canTakeForegroundAssertions()
+2026-12-30 01:12:51.437 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec1b0 - [PID=0, throttler=0x10f0d4150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Client navigation'
+2026-12-30 01:12:51.437 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::loadRequestWithNavigationShared:
+2026-12-30 01:12:51.439 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f140190 - NetworkProcessProxy::NetworkProcessProxy
+2026-12-30 01:12:51.439 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/WebKit/com.anuragstpl.fittogether/WebsiteData/ResourceLoadStatistics'
+2026-12-30 01:12:51.440 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/Caches/com.anuragstpl.fittogether/WebKit/NetworkCache'
+2026-12-30 01:12:51.440 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/Caches/com.anuragstpl.fittogether/WebKit/HSTS'
+2026-12-30 01:12:51.440 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/WebKit/com.anuragstpl.fittogether/WebsiteData/ResourceMonitorThrottler'
+2026-12-30 01:12:51.440 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/WebKit/com.anuragstpl.fittogether/WebsiteData/LocalStorage'
+2026-12-30 01:12:51.440 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/WebKit/com.anuragstpl.fittogether/WebsiteData/IndexedDB'
+2026-12-30 01:12:51.440 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/WebKit/com.anuragstpl.fittogether/WebsiteData/Default'
+2026-12-30 01:12:51.441 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/Caches/com.anuragstpl.fittogether/WebKit/CacheStorage'
+2026-12-30 01:12:51.441 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/Caches/com.anuragstpl.fittogether/WebKit/ServiceWorkers'
+2026-12-30 01:12:51.441 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/Caches/com.anuragstpl.fittogether/WebKit/AlternativeServices'
+2026-12-30 01:12:51.442 Df FitTogether[22492:11abf] [com.apple.CFNetwork:Default] Initializing CFHTTPCookieStorage singleton
+2026-12-30 01:12:51.442 Df FitTogether[22492:11abf] [com.apple.CFNetwork:Default] Creating default cookie storage with process/bundle identifier
+2026-12-30 01:12:51.443 Df FitTogether[22492:11abf] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-30 01:12:51.443 Df FitTogether[22492:11abf] [com.apple.network:] networkd_settings_read_from_file_locked initialized networkd settings by reading plist directly
+2026-12-30 01:12:51.445 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/Cookies'
+2026-12-30 01:12:51.445 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/Caches/com.apple.WebKit.Networking'
+2026-12-30 01:12:51.445 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Bundle/Application/E6E5CD44-4346-4991-8C12-395376983D3B/FitTogether.app'
+2026-12-30 01:12:51.446 Df FitTogether[22492:11adc] [com.apple.extensionkit:launch] Launching process with config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 3B2EB229-A301-4F4B-ACB9-76C907EE3145])
+2026-12-30 01:12:51.446 E  FitTogether[22492:11adc] [com.apple.extensionkit:default] Failed to resolve host network app id to config: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 3B2EB229-A301-4F4B-ACB9-76C907EE3145])
+2026-12-30 01:12:51.447 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec1e0 - [PID=0, throttler=0x10f140220] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Process initialization'
+2026-12-30 01:12:51.449 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0c41c0 - NavigationState is taking a process network assertion because a page load started
+2026-12-30 01:12:51.449 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] Taking network activity on WebProcess with PID 0
+2026-12-30 01:12:51.449 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec240 - [PID=0, throttler=0x10f0d4150] ProcessThrottler::Activity::Activity: Starting background activity / 'Page Load'
+2026-12-30 01:12:51.450 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x10f0cc100 - ApplicationStateTracker::setIsInBackground: 0
+2026-12-30 01:12:51.450 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x103abc000 - WKApplicationStateTrackingView: View with page [0x103b60e18, pageProxyID=7] was added to a window, _lastObservedStateWasBackground=0, isNowBackground=0
+2026-12-30 01:12:51.487 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::updateActivityState: view visibility state changed 0 -> 1
+2026-12-30 01:12:51.493 Df FitTogether[22492:11abf] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-30 01:12:51.493 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x132c717c0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 01:12:51.494 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] Activating connection to server: (null)
+2026-12-30 01:12:51.494 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] server remote target <BSXPCServiceConnectionProxy<BKSKeyboardServiceClientToServerIPC>: 0x103ad0460>
+2026-12-30 01:12:51.494 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-30 01:12:51.499 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x132c6d560> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-30 01:12:51.499 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-30 01:12:51.499 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x132c6d560> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-30 01:12:51.500 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-30 01:12:51.500 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x132c6d5e0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-30 01:12:51.500 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-30 01:12:51.500 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x132c6d5e0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-30 01:12:51.504 Df FitTogether[22492:11abf] [com.apple.UIKit:HardwareKeyboard] -[UIApplication GSKeyboardForHWLayout:senderID:forceRebuild:createIfNeeded:], New hardware layout is created with US layout and 0 standardType.
+2026-12-30 01:12:51.505 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-30 01:12:51.505 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x132c6d6a0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-30 01:12:51.505 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-30 01:12:51.505 Df FitTogether[22492:11abf] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x132c6d6a0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-30 01:12:51.505 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::viewIsBecomingVisible:
+2026-12-30 01:12:51.535 Df FitTogether[22492:11abf] [com.apple.WebKit:ScreenTime] Screen Time has updated to use the system shield for any blocked URL.
+2026-12-30 01:12:51.535 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::updateThrottleState: UIProcess is taking a foreground assertion because the view is visible
+2026-12-30 01:12:51.535 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec2a0 - [PID=0, throttler=0x10f0d4150] ProcessThrottler::Activity::Activity: Starting foreground activity / 'View is visible'
+2026-12-30 01:12:51.536 Df FitTogether[22492:11abf] [com.apple.WebKit:RemoteLayerTree] RemoteLayerTreeDrawingAreaProxy(10)::hideContentUntilPendingUpdate
+2026-12-30 01:12:51.537 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x103b78000 (pageProxyID=7) -[WKWebView _endLiveResize]
+2026-12-30 01:12:51.537 Df FitTogether[22492:11ad9] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.WebContent([app<com.anuragstpl.fittogether((null))>:22492])>{vt hash: 71395982}[uuid:39EEFC29-C1C0-4D74-B8BD-42EFE40608B1]{definition:com.apple.WebKit.WebContent[extension][client]}:22512]
+2026-12-30 01:12:51.541 Df FitTogether[22492:11abf] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3072 -> 2048; animating application lifecycle event: 0
+2026-12-30 01:12:51.543 Df FitTogether[22492:11abf] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-30 01:12:51.543 Df FitTogether[22492:11abf] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-30 01:12:51.543 Df FitTogether[22492:11abf] [com.apple.UIKit:UpdateScheduler] Selected display: name=LCD (PurpleMain), id=1
+2026-12-30 01:12:51.574 Df FitTogether[22492:11ad9] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.WebContent instance ID: Optional([_EXExtensionInstanceIdentifier: 39EEFC29-C1C0-4D74-B8BD-42EFE40608B1]) pid: 22512.
+2026-12-30 01:12:51.575 Df FitTogether[22492:11ad9] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-30 01:12:51.576 Df FitTogether[22492:11ada] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-30 01:12:51.582 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x132c71040] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-30 01:12:51.583 Df FitTogether[22492:11abf] [com.apple.app_launch_measurement:ApplicationLaunch] alm_acquire_pageins_recording_assertion: acquired pageins recording assertion!
+2026-12-30 01:12:51.591 Df FitTogether[22492:11abf] [com.apple.UIKit:BackgroundTask] Will add backgroundTask with taskName: Persistent SceneSession Map Update, expirationHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-30 01:12:51.591 Df FitTogether[22492:11abf] [com.apple.UIKit:BackgroundTask] Reusing background assertion <BKSProcessAssertion: 0x103164fa0>
+2026-12-30 01:12:51.592 Df FitTogether[22492:11abf] [com.apple.UIKit:BackgroundTask] Incrementing reference count for background assertion <BKSProcessAssertion: 0x103164fa0>
+2026-12-30 01:12:51.592 Df FitTogether[22492:11abf] [com.apple.UIKit:BackgroundTask] Created background task <_UIBackgroundTaskInfo: 0x132c33d80>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 839 (elapsed = 0).
+2026-12-30 01:12:51.593 Df FitTogether[22492:11abf] [com.apple.UIKit:Application] Deactivation reason added: 5; deactivation reasons: 2048 -> 2080; animating application lifecycle event: 1
+2026-12-30 01:12:51.593 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Should send trait collection or coordinate space update, interface style 1 -> 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.595 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.595 Df FitTogether[22492:11abf] [com.apple.UIKit:HomeAffordanceObservation] Initializing: <_UIHomeAffordanceSceneNotifier: 0x103ad2370>; with scene: <UIWindowScene: 0x132c38800>
+2026-12-30 01:12:51.596 Df FitTogether[22492:11abf] [com.apple.BacklightServices:scenes] 0x132cbbd50 setDelegate:<0x132cbbde0 _UIBacklightEnvironment> hasDelegate:YES for environment:sceneID:com.anuragstpl.fittogether-default
+2026-12-30 01:12:51.597 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.597 Df FitTogether[22492:11abf] [com.apple.UIKit:EventDeferring] [0x103ad23e0] Initialized with scene: <UIWindowScene: 0x132c38800>; behavior: <_UIEventDeferringBehavior_iOS: 0x132c6ee60>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-30 01:12:51.600 Df FitTogether[22492:11abf] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x103878cc0; process scope; status: target> was:none
+2026-12-30 01:12:51.600 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-30 01:12:51.600 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x132c38800; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.anuragstpl.fittogether-default
+2026-12-30 01:12:51.601 Df FitTogether[22492:11abf] [com.apple.UIKit:EventDeferring] [0x103ad23e0] Scene target of event deferring environments did update: scene: 0x132c38800; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-30 01:12:51.601 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x132c38800; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.anuragstpl.fittogether-default
+2026-12-30 01:12:51.601 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x103ab6820: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-30 01:12:51.601 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-30 01:12:51.601 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x132c38800; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x132c38800: Window scene became target of keyboard environment
+2026-12-30 01:12:51.602 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.602 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.605 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.606 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x10f0cc100 - ApplicationStateTracker::setIsInBackground: 1
+2026-12-30 01:12:51.606 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x10f0cc100 - ApplicationStateTracker: add observers for scene
+2026-12-30 01:12:51.608 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.609 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x10f0cc100 - ApplicationStateTracker: UISceneWillEnterForeground
+2026-12-30 01:12:51.609 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x10f0cc100 - ApplicationStateTracker::setIsInBackground: 0
+2026-12-30 01:12:51.609 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::applicationWillEnterForeground: isSuspendedUnderLock? 0
+2026-12-30 01:12:51.611 Df FitTogether[22492:11abf] [com.apple.WebKit:ViewState] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=0] WebPageProxy::viewIsBecomingVisible:
+2026-12-30 01:12:51.611 Df FitTogether[22492:11abf] [com.apple.WebKit:ScreenTime] Screen Time has updated to use the system shield for any blocked URL.
+2026-12-30 01:12:51.657 Df FitTogether[22492:11abf] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.anuragstpl.fittogether-default  persistentID: 29418990-C514-4372-8135-97E3FF0D1B14
+2026-12-30 01:12:51.657 Df FitTogether[22492:11abf] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-30 01:12:51.657 Df FitTogether[22492:11abf] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-30 01:12:51.659 Df FitTogether[22492:11abf] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-30 01:12:51.660 Df FitTogether[22492:11abf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-30 01:12:51.663 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.669 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x132c71180] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 01:12:51.686 Df FitTogether[22492:11abf] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [C6CD3B66-7124-4194-8C66-D7840DE9E54F] (reporting strategy default)>
+2026-12-30 01:12:51.686 Df FitTogether[22492:11abf] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [9D784E08-1B94-4376-BA68-9FC04CC1474F] (reporting strategy default)>
+2026-12-30 01:12:51.686 Df FitTogether[22492:11abf] [com.apple.network:activity] Set activity <nw_activity 50:1 [C6CD3B66-7124-4194-8C66-D7840DE9E54F] (reporting strategy default)> as the global parent
+2026-12-30 01:12:51.686 Df FitTogether[22492:11abf] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-30 01:12:51.686 Df FitTogether[22492:11abf] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x10392cf80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 838 (elapsed = 1), _expireHandler: (null)
+2026-12-30 01:12:51.686 Df FitTogether[22492:11abf] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x103164fa0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x10392cf80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 838 (elapsed = 1))
+2026-12-30 01:12:51.690 Df FitTogether[22492:11abf] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-30 01:12:51.691 Df FitTogether[22492:11abf] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.anuragstpl.fittogether-default  persistentID: 29418990-C514-4372-8135-97E3FF0D1B14
+2026-12-30 01:12:51.691 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.699 Df FitTogether[22492:11abf] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-12-30 01:12:51.710 Df FitTogether[22492:11abf] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x10387a5e0; process scope; status: target> was:none
+2026-12-30 01:12:51.711 A  FitTogether[22492:11abf] (GameController) [GCDeviceSession] Activate
+2026-12-30 01:12:51.711 Df FitTogether[22492:11abf] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-30 01:12:51.712 Df FitTogether[22492:11abf] [com.apple.FrontBoard:SceneExtension] Realizing settings extension SBUISecureRenderingSettingsExtension on FBSSceneSettings
+2026-12-30 01:12:51.720 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.720 Df FitTogether[22492:11abf] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x132c38800> (29418990-C514-4372-8135-97E3FF0D1B14)
+2026-12-30 01:12:51.721 Df FitTogether[22492:11abf] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.anuragstpl.fittogether-default  persistentID: 29418990-C514-4372-8135-97E3FF0D1B14
+2026-12-30 01:12:51.724 Df FitTogether[22492:11abf] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-30 01:12:51.726 Df FitTogether[22492:11abf] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-30 01:12:51.726 Df FitTogether[22492:11abf] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-30 01:12:51.726 Df FitTogether[22492:11abf] [com.apple.WebKit:Fullscreen] PlaybackSessionManagerProxy::applicationDidBecomeActive(2906663760)
+2026-12-30 01:12:51.727 A  FitTogether[22492:11abf] (GameController) Notify ApplicationDidBecomeActive
+2026-12-30 01:12:51.778 Df FitTogether[22492:11ae3] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-30 01:12:51.780 Df FitTogether[22492:11abf] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCController 0x10399c800 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x132db8860 'Generic Keyboard'>
+)}
+2026-12-30 01:12:51.782 Df FitTogether[22492:11abf] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-30 01:12:51.783 Df FitTogether[22492:11abf] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x10399c800 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x132db8860 'Generic Keyboard'>
+)}
+2026-12-30 01:12:51.783 Df FitTogether[22492:11abf] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x10399c800 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x132db8860 'Generic Keyboard'>
+)}
+2026-12-30 01:12:51.783 A  FitTogether[22492:11abf] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-30 01:12:51.783 Df FitTogether[22492:11abf] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-30 01:12:51.785 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x132c71cc0] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-30 01:12:51.787 Df FitTogether[22492:11ada] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-30 01:12:51.787 Df FitTogether[22492:11abf] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-30 01:12:51.788 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-30 01:12:51.788 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for non-key-window scene responder: <(null): 0x0; > force:Y
+2026-12-30 01:12:51.788 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder: <(null): 0x0; >, automaticKeyboard: 0, force: 1
+2026-12-30 01:12:51.788 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found custom inputView: <(null): 0x0>, customInputViewController: <(null): 0x0>
+2026-12-30 01:12:51.788 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, found inputAccessoryView: <(null): 0x0>
+2026-12-30 01:12:51.788 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, responderRequiresKeyboard 0 (automaticKeyboardEnabled: 0, activeInstance: <(null): 0x0>, self.isOnScreen: 0, requiresKBWhenFirstResponder: 0)
+2026-12-30 01:12:51.789 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, useKeyboard 0 (allowsSystemInputView: 1, !inputView <(null): 0x0>, responderRequiresKeyboard 0)
+2026-12-30 01:12:51.789 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, configuring _responderWithoutAutomaticAppearanceEnabled: <(null): 0x0> (_automaticAppearEnabled: 1)
+2026-12-30 01:12:51.789 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder, needsIVPlaceholder: 0, needsIAVPlaceholder: 0, needsInputSetWithPlaceholder: 0
+2026-12-30 01:12:51.789 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardSceneDelegate] _inputViewsForResponder returning: <<UIInputViewSet: 0x132d2e400>; (empty)>
+2026-12-30 01:12:51.790 Df FitTogether[22492:11abf] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-30 01:12:51.794 Df FitTogether[22492:11ada] [com.apple.xpc:session] [0x132cbcfa0] Session created.
+2026-12-30 01:12:51.794 Df FitTogether[22492:11ada] [com.apple.xpc:session] [0x132cbcfa0] Session created from connection [0x132c71e00]
+2026-12-30 01:12:51.794 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x132c71e00] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-30 01:12:51.797 Df FitTogether[22492:11ada] [com.apple.xpc:session] [0x132cbcfa0] Session activated
+2026-12-30 01:12:51.802 A  FitTogether[22492:11adf] (RunningBoardServices) didChangeInheritances
+2026-12-30 01:12:51.807 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.810 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.825 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.826 Df FitTogether[22492:11abf] [com.apple.network:activity] <nw_activity 50:1 [C6CD3B66-7124-4194-8C66-D7840DE9E54F] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 2023ms
+2026-12-30 01:12:51.826 Df FitTogether[22492:11abf] [com.apple.network:activity] <nw_activity 50:2 [9D784E08-1B94-4376-BA68-9FC04CC1474F] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 2023ms
+2026-12-30 01:12:51.826 Df FitTogether[22492:11abf] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [C6CD3B66-7124-4194-8C66-D7840DE9E54F] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-30 01:12:51.826 Df FitTogether[22492:11abf] [com.apple.network:activity] Unset the global parent activity
+2026-12-30 01:12:51.826 Df FitTogether[22492:11abf] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-30 01:12:51.843 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.848 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.852 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.857 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.861 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.878 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.891 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.893 A  FitTogether[22492:11adf] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-30 01:12:51.908 Df FitTogether[22492:11abf] (WebKit) WebContent[22512] Installed launch log hook
+2026-12-30 01:12:51.909 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f0d40c0 - [PID=22512] WebProcessProxy::didFinishLaunching:
+2026-12-30 01:12:51.910 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0d4150 - [PID=22512] ProcessThrottler::didConnectToProcess
+2026-12-30 01:12:51.911 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0d4150 - [PID=22512] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=3, backgroundActivities=6)
+2026-12-30 01:12:51.912 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-30 01:12:51.913 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x132d54dc0 - WKProcessAssertionBackgroundTaskManager: beginBackgroundTaskWithName
+2026-12-30 01:12:51.913 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] WKProcessAssertionBackgroundTaskManager: Took a FinishTaskInterruptable assertion for own process
+2026-12-30 01:12:51.913 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0d40c0 - [PID=22512] WebProcessProxy::didChangeThrottleState: type=2
+2026-12-30 01:12:51.913 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0d40c0 - [PID=22512] WebProcessProxy::didChangeThrottleState(Foreground) Taking foreground assertion for network process
+2026-12-30 01:12:51.913 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec330 - [PID=0, throttler=0x10f140220] ProcessThrottler::Activity::Activity: Starting foreground activity / 'Networking for foreground view(s)'
+2026-12-30 01:12:51.913 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec360 - [PID=0, throttler=0x10f120270] ProcessThrottler::Activity::Activity: Starting foreground activity / 'GPU for foreground view(s)'
+2026-12-30 01:12:51.913 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f140190 - NetworkProcessProxy::sendXPCEndpointToProcess(0x10f0d40c0) state = 1 has connection = 1 XPC endpoint message = 0x0
+2026-12-30 01:12:51.913 Df FitTogether[22492:11abf] [com.apple.xpc:connection] WebContent[22512] [0x102ca59e0] invalidated after the last release of the connection object
+2026-12-30 01:12:51.914 Df FitTogether[22492:11ad9] [com.apple.WebKit:ProcessSuspension] 0x10f1680c0 - ProcessAssertion::acquireSync Trying to take RBS assertion 'WebProcess Foreground Assertion' for process with PID=22512
+2026-12-30 01:12:51.917 Df FitTogether[22492:11ad9] [com.apple.WebKit:ProcessSuspension] 0x10f1680c0 - ProcessAssertion() Successfully granted capability
+2026-12-30 01:12:51.943 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec0c0 - [PID=22512, throttler=0x10f0d4150] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-30 01:12:51.944 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f140190 - NetworkProcessProxy::getNetworkProcessConnection: Taking a background assertion because web process pid 22512 (core identifier 2) is requesting a connection
+2026-12-30 01:12:51.944 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] WebContent[22512] getNetworkProcessConnection: Request connection for core identifier 2
+2026-12-30 01:12:51.946 A  FitTogether[22492:11ae3] (StoreKit) StoreKit/TransactionUpdateStart
+2026-12-30 01:12:51.979 A  FitTogether[22492:11ae3] (StoreKit) StoreKit/TransactionQuery
+2026-12-30 01:12:52.048 Df FitTogether[22492:11ae3] [com.apple.xpc:connection] [0x132c71400] activating connection: mach=true listener=false peer=false name=com.apple.storekitd
+2026-12-30 01:12:52.106 Df FitTogether[22492:11ada] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 2
+2026-12-30 01:12:52.107 Df FitTogether[22492:11ada] [com.apple.UIKit:BackgroundTask] Ending task with identifier 2 and description: <_UIBackgroundTaskInfo: 0x132c33d80>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 839 (elapsed = 1), _expireHandler: <__NSGlobalBlock__: 0x1e78c84e8>
+2026-12-30 01:12:52.107 Df FitTogether[22492:11ada] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x103164fa0> (used by background task with identifier 2: <_UIBackgroundTaskInfo: 0x132c33d80>: taskID = 2, taskName = Persistent SceneSession Map Update, creationTime = 839 (elapsed = 1))
+2026-12-30 01:12:52.107 Df FitTogether[22492:11ada] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x103164fa0> for task identifier: 2
+2026-12-30 01:12:52.209 Df FitTogether[22492:11ae3] [com.apple.storekit:Default] [Default] Finished iterating transaction batches
+2026-12-30 01:12:52.210 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x132c71400] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-30 01:12:52.210 A  FitTogether[22492:11ada] (StoreKit) StoreKit/TransactionUpdateCheck
+2026-12-30 01:12:52.211 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x132c71b80] activating connection: mach=true listener=false peer=false name=com.apple.storekitd
+2026-12-30 01:12:52.212 Df FitTogether[22492:11ada] [com.apple.storekit:Default] AAFService connection invalidated
+2026-12-30 01:12:52.230 Df FitTogether[22492:11ada] [com.apple.storekit:Default] [Default] Finished iterating transaction batches
+2026-12-30 01:12:52.231 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x132c71400] activating connection: mach=true listener=false peer=false name=com.apple.lsd.advertisingidentifiers
+2026-12-30 01:12:52.233 Df FitTogether[22492:11ada] [com.apple.storekit:Default] Registering for 'transactionsupdated' daemon notification
+2026-12-30 01:12:52.233 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x132c71b80] invalidated because the current process cancelled the connection by calling xpc_connection_cancel()
+2026-12-30 01:12:52.233 Df FitTogether[22492:11ada] [com.apple.storekit:Default] AAFService connection invalidated
+2026-12-30 01:12:52.380 Df FitTogether[22492:11adb] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.GPU([app<com.anuragstpl.fittogether((null))>:22492])>{vt hash: 223737757}[uuid:1F75520D-BEAF-4B20-B413-998BE3BC6286]{definition:com.apple.WebKit.GPU[extension][client]}:22514]
+2026-12-30 01:12:52.386 Df FitTogether[22492:11adb] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.GPU instance ID: Optional([_EXExtensionInstanceIdentifier: 1F75520D-BEAF-4B20-B413-998BE3BC6286]) pid: 22514.
+2026-12-30 01:12:52.387 Df FitTogether[22492:11adb] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-30 01:12:52.389 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x132c71b80] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 01:12:52.546 Df FitTogether[22492:11adc] [com.apple.runningboard:process] Starting death monitoring for handle [xpcservice<com.apple.WebKit.Networking([app<com.anuragstpl.fittogether((null))>:22492])>{vt hash: 114736818}[uuid:3B2EB229-A301-4F4B-ACB9-76C907EE3145]{definition:com.apple.WebKit.Networking[extension][client]}:22520]
+2026-12-30 01:12:52.555 Df FitTogether[22492:11adc] [com.apple.extensionkit:launch] Created new process ExtensionProcess: bundleID: com.apple.WebKit.Networking instance ID: Optional([_EXExtensionInstanceIdentifier: 3B2EB229-A301-4F4B-ACB9-76C907EE3145]) pid: 22520.
+2026-12-30 01:12:52.556 Df FitTogether[22492:11adc] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-30 01:12:52.557 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x132c70500] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 01:12:52.650 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f1201e0 - GPUProcessProxy::didFinishLaunching:
+2026-12-30 01:12:52.650 F  FitTogether[22492:11abf] [com.apple.WebKit:Process] GPU process (0x10f1201e0) took 1.248438 seconds to launch
+2026-12-30 01:12:52.650 A  FitTogether[22492:11abf] (libsystem_trace.dylib) Activity for state dumps
+2026-12-30 01:12:52.650 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f1201e0 - GPUProcessProxy::connectionWillOpen:
+2026-12-30 01:12:52.651 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f120270 - [PID=22514] ProcessThrottler::didConnectToProcess
+2026-12-30 01:12:52.651 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f120270 - [PID=22514] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=2, backgroundActivities=1)
+2026-12-30 01:12:52.651 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-30 01:12:52.651 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f140190 - NetworkProcessProxy::sendXPCEndpointToProcess(0x10f1201e0) state = 1 has connection = 1 XPC endpoint message = 0x0
+2026-12-30 01:12:52.651 Df FitTogether[22492:11adc] [com.apple.WebKit:ProcessSuspension] 0x10f168180 - ProcessAssertion::acquireSync Trying to take RBS assertion 'GPUProcess Foreground Assertion' for process with PID=22514
+2026-12-30 01:12:52.652 Sd FitTogether[22492:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-30 01:12:52.652 A  FitTogether[22492:11adb] (CoreServicesInternal) CFURLCreateBookmarkData
+2026-12-30 01:12:52.653 Df FitTogether[22492:11adc] [com.apple.WebKit:ProcessSuspension] 0x10f168180 - ProcessAssertion() Successfully granted capability
+2026-12-30 01:12:52.695 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec120 - [PID=22514, throttler=0x10f120270] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-30 01:12:52.814 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f140190 - NetworkProcessProxy::didFinishLaunching
+2026-12-30 01:12:52.815 F  FitTogether[22492:11abf] [com.apple.WebKit:Process] Networking process (0x10f140190) took 1.375480 seconds to launch
+2026-12-30 01:12:52.815 A  FitTogether[22492:11abf] (libsystem_trace.dylib) Activity for state dumps
+2026-12-30 01:12:52.816 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f140220 - [PID=22520] ProcessThrottler::didConnectToProcess
+2026-12-30 01:12:52.816 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f140220 - [PID=22520] ProcessThrottler::setThrottleState: Updating process assertion type to 3 (foregroundActivities=2, backgroundActivities=2)
+2026-12-30 01:12:52.816 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] AssertionCapability::AssertionCapability: taking assertion Foreground
+2026-12-30 01:12:52.818 Df FitTogether[22492:11ada] [com.apple.WebKit:ProcessSuspension] 0x10f168240 - ProcessAssertion::acquireSync Trying to take RBS assertion 'NetworkProcess Foreground Assertion' for process with PID=22520
+2026-12-30 01:12:52.824 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f140190 - NetworkProcessProxy::sendXPCEndpointToProcess(0x10f0d40c0) state = 1 has connection = 1 XPC endpoint message = 0x10399cd00
+2026-12-30 01:12:52.824 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f140190 - NetworkProcessProxy::sendXPCEndpointToProcess(0x10f1201e0) state = 1 has connection = 1 XPC endpoint message = 0x10399cd00
+2026-12-30 01:12:52.824 Df FitTogether[22492:11abf] [com.apple.xpc:connection] WebContent[22512] [0x102ca3e60] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 01:12:52.826 Df FitTogether[22492:11ada] [com.apple.WebKit:ProcessSuspension] 0x10f168240 - ProcessAssertion() Successfully granted capability
+2026-12-30 01:12:52.930 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec1e0 - [PID=22520, throttler=0x10f140220] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Process initialization'
+2026-12-30 01:12:52.941 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] WebContent[22512] Received Launch Services database
+2026-12-30 01:12:52.944 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] WebContent[22512] 0x10f060100 - [sessionID=1] WebProcess::initializeLogForwarding: Debug logging enabled: 0
+2026-12-30 01:12:52.944 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] WebContent[22512] WebProcess::platformInitializeWebProcess
+2026-12-30 01:12:52.950 Df FitTogether[22492:11abf] [com.apple.xpc:connection] WebContent[22512] [0x102caa840] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-30 01:12:52.950 Df FitTogether[22492:11abf] [com.apple.xpc:connection] WebContent[22512] [0x102caa840] Connection returned listener port: 0x2f03
+2026-12-30 01:12:52.950 Df FitTogether[22492:11abf] [com.apple.xpc:connection] WebContent[22512] [0x102caa980] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-30 01:12:52.950 Df FitTogether[22492:11abf] [com.apple.xpc:connection] WebContent[22512] [0x1060dc000] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x102caa840.peer[22512].0x1060dc000
+2026-12-30 01:12:53.015 Df FitTogether[22492:11abf] [com.apple.Accessibility:AXSupportCommon] WebContent[22512] Application accessibility enabled: 0, (
+	0   libAccessibility.dylib              0x0000000192a7d6d4 _AXSApplicationAccessibilitySetEnabled + 80
+	1   WebKit                              0x000000018e85517c _ZN6WebKit10WebProcess28platformInitializeWebProcessERNS_28WebProcessCreationParametersE + 2196
+	2   WebKit                              0x000000018ea4ba0c _ZN6WebKit10WebProcess20initializeWebProcessEONS_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEE + 188
+	3   WebKit                              0x000000018e399bdc _ZN3IPC18handleMessageAsyncIN8Messages10WebProcess20InitializeWebProcessENS_10ConnectionEN6WebKit10WebProcessES6_FvONS5_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEEEEEvRT0_RNS_7DecoderEPT1_MT2_T3_ + 228
+	4   WebKit                              0x000000018ee1a098 _ZN3IPC10Connection15dispatchMessageEN3WTF9UniqueRefINS_7DecoderEEE + 620
+	5   WebKit                              0x000000018ee357e0 _Z<…>
+2026-12-30 01:12:53.015 Df FitTogether[22492:11abf] [com.apple.Accessibility:AXSupportCommon] WebContent[22512] Stored App AX setting: 0
+2026-12-30 01:12:53.017 Df FitTogether[22492:11abf] [com.apple.Accessibility:AXSupportCommon] WebContent[22512] AXS AccessibilityEnabled: (app ax: 0), ax settings: 0, cached: 0
+2026-12-30 01:12:53.020 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x132c71180] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-30 01:12:53.610 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::decidePolicyForNavigationAction: frameID=4294967297, isMainFrame=1, navigationID=26
+2026-12-30 01:12:53.626 Df FitTogether[22492:11b40] [com.apple.WebKit:RemoteLayerBuffers] WebContent[22512]: [renderingBackend=11] Created rendering backend for pageProxyID=7, webPageID=8
+2026-12-30 01:12:53.633 Df FitTogether[22492:11b40] [com.apple.WebKit:Process] WebContent[22512] GPUProcessConnection::create - 0x10f0f3720
+2026-12-30 01:12:53.640 A  FitTogether[22492:11adb] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:12:53.641 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x132c72a80] activating connection: mach=true listener=false peer=false name=com.apple.Safari.SafeBrowsing.Service
+2026-12-30 01:12:53.644 Df FitTogether[22492:11abf] [com.apple.WebKit:AppSSO] 0x10f0f40b0 - SOAuthorizationCoordinator::tryAuthorize
+2026-12-30 01:12:53.671 A  FitTogether[22492:11abf] (AppSSO) canPerformAuthorizationWithURL
+2026-12-30 01:12:53.677 A  FitTogether[22492:11abf] (AppSSOCore) canPerformAuthorizationWithURL
+2026-12-30 01:12:53.683 Df FitTogether[22492:11abf] [com.apple.authkit:nto] Fetching native takeover URLs
+2026-12-30 01:12:53.687 Df FitTogether[22492:11abf] [com.apple.xpc:connection] [0x132c730c0] activating connection: mach=true listener=false peer=false name=com.apple.ak.authorizationservices.xpc
+2026-12-30 01:12:53.691 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/tmp/com.anuragstpl.fittogether/WebKit/MediaCache'
+2026-12-30 01:12:53.692 Df FitTogether[22492:11abf] [com.apple.WebKit:Sandbox] Successfully created a sandbox extension for '/Users/runner/Library/Developer/CoreSimulator/Devices/5BE88E82-DDE6-4997-8300-42700B0FD914/data/Containers/Data/Application/8718CF34-0A2D-4033-A091-BEAB71250D82/Library/WebKit/com.anuragstpl.fittogether/WebsiteData/MediaKeys/v1'
+2026-12-30 01:12:53.693 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f1201e0 - GPUProcessProxy is taking a background assertion because a web process is requesting a connection
+2026-12-30 01:12:53.714 Df FitTogether[22492:11ada] [com.apple.authkit:nto] URL shouldn't be processed
+2026-12-30 01:12:53.714 Df FitTogether[22492:11ada] [com.apple.AppSSO:SOConfigurationClient] -[SOConfigurationClient init]  on <SOConfigurationClient: 0x103bb7060>
+2026-12-30 01:12:53.716 Df FitTogether[22492:11ada] [com.apple.xpc:connection] [0x132c72080] activating connection: mach=true listener=false peer=false name=com.apple.AppSSO.service-xpc
+2026-12-30 01:12:53.716 Df FitTogether[22492:11ada] [com.apple.AppSSO:SOServiceConnection] <SOServiceConnection: 0x103bb7300>: new XPC connection
+2026-12-30 01:12:53.717 Df FitTogether[22492:11adc] [com.apple.AppSSO:SOConfigurationClient] -[SOConfigurationClient _reloadConfig]  on <SOConfigurationClient: 0x103bb7060>
+2026-12-30 01:12:53.718 Df FitTogether[22492:11adc] [com.apple.AppSSO:SOClient] -[SOClient configurationWithCompletion:]  on <SOClient: 0x103a71b70>
+2026-12-30 01:12:53.993 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f1201e0 - GPUProcessProxy::didCreateContextForVisibilityPropagation: webPageProxyID: 7, pagePID: 8, contextID: 3
+2026-12-30 01:12:53.994 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] Created visibility propagation interaction <_UIVisibilityPropagationInteraction: 0x103879a40> for process with PID=22514
+2026-12-30 01:12:54.028 Df FitTogether[22492:11b40] [com.apple.WebKit:Process] WebContent[22512] 0x10f0f3720 - GPUProcessConnection::didInitialize
+2026-12-30 01:12:54.031 Df FitTogether[22492:11b40] [com.apple.Accessibility:AXCommon] WebContent[22512] Read Per-App on Init: Smart invert = (null)
+2026-12-30 01:12:54.659 Df FitTogether[22492:11abf] [com.apple.WebKit:RemoteLayerTree] RemoteLayerTreeDrawingAreaProxy(10)::hideContentUntilPendingUpdate completed
+2026-12-30 01:12:54.667 Df FitTogether[22492:11abf] [com.apple.WebKit:RemoteLayerTree] RemoteLayerTreeDrawingAreaProxy(10) Unhiding layer tree
+2026-12-30 01:12:54.847 Df FitTogether[22492:11adc] [com.apple.AppSSO:SOClient] configurationWithCompletion: success = YES, error = (null)
+2026-12-30 01:12:54.848 Df FitTogether[22492:11abf] [com.apple.WebKit:AppSSO] SOAuthorizationCoordinator::tryAuthorize: The requested URL is not registered for AppSSO handling. No further action needed.
+2026-12-30 01:12:56.165 E  FitTogether[22492:11abf] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access quirks from WebPrivacy.
+2026-12-30 01:12:56.165 E  FitTogether[22492:11abf] [com.apple.WebKit:ResourceLoadStatistics] Failed to request storage access user agent string quirks from WebPrivacy.
+2026-12-30 01:12:56.166 E  FitTogether[22492:11abf] [com.apple.WebKit:ResourceLoadStatistics] Failed to request query parameters from WebPrivacy.
+2026-12-30 01:12:56.166 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::decidePolicyForNavigationAction: listener called: frameID=4294967297, isMainFrame=1, navigationID=26, policyAction=Use, isAppBoundDomain=0, wasNavigationIntercepted=0
+2026-12-30 01:12:56.168 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::receivedNavigationActionPolicyDecision: frameID=4294967297, isMainFrame=1, navigationID=26, policyAction=Use
+2026-12-30 01:12:56.171 E  FitTogether[22492:11abf] [com.apple.WebKit:ResourceLoadStatistics] Failed to request known fingerprinting scripts from WebPrivacy: Error Domain=WebPrivacyErrorDomain Code=1001 "List data not found" UserInfo={NSLocalizedDescription=List data not found}
+2026-12-30 01:12:56.178 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSwapping] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::decidePolicyForNavigationAction: keep using process 22512 for navigation, reason=Process has not yet committed any provisional loads
+2026-12-30 01:12:56.179 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] 0x10f0d40c0 - [PID=22512] WebProcessProxy::canTerminateAuxiliaryProcess: returns false (pageCount=1, remotePageCount=0, provisionalPageCount=0, suspendedPageCount=0, m_isInProcessCache=0, m_shutdownPreventingScopeCounter=0)
+2026-12-30 01:12:56.179 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [webFrameID=4294967297, webPageID=8] WebFrameLoaderClient::dispatchDecidePolicyForNavigationAction: Got policyAction Use from async IPC
+2026-12-30 01:12:56.180 Df FitTogether[22492:11b40] [com.apple.WebKit:Loading] WebContent[22512] 0x10f028fc0 - [pageID=8, frameID=4294967297] PolicyChecker::checkNavigationPolicy: continuing because this policyAction from dispatchDecidePolicyForNavigationAction is Use
+2026-12-30 01:12:56.180 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::stopAllLoaders: m_provisionalDocumentLoader=0, m_documentLoader=4564357120
+2026-12-30 01:12:56.180 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::stopLoading
+2026-12-30 01:12:56.180 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 4564348928 (was 0)
+2026-12-30 01:12:56.181 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::continueLoadAfterNavigationPolicy: Setting provisional document loader (m_provisionalDocumentLoader=4564348928)
+2026-12-30 01:12:56.181 Df FitTogether[22492:11b40] [com.apple.WebKit:ProcessSuspension] WebContent[22512]: [webPageID=8] WebPage::freezeLayerTree: Adding a reason to freeze layer tree (reason=1, new=1, old=0)
+2026-12-30 01:12:56.181 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setPolicyDocumentLoader: Setting policy document loader to 0 (was 4564348928)
+2026-12-30 01:12:56.181 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::prepareForLoadStart: Starting frame load
+2026-12-30 01:12:56.181 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: ProgressTracker::progressStarted: frameID 4294967297, value 0.100000, tracked frames 1, originating frameID 4294967297, isMainLoad 1
+2026-12-30 01:12:56.182 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::startLoadingMainResource: Starting load
+2026-12-30 01:12:56.183 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::didStartProvisionalLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-30 01:12:56.183 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x10f0d40c0 - [PID=22512] WebProcessProxy::didStartProvisionalLoadForMainFrame:
+2026-12-30 01:12:56.185 E  FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22512] Unable to filter tracking query parameters (missing data)
+2026-12-30 01:12:56.188 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=22] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-30 01:12:56.188 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=22 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-30 01:12:56.189 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] 0x10f0680e0 - [resourceLoader=0x110000800, frameLoader=0x10f1b8100, frame=0x10f057400, webPageID=8, frameID=4294967297, resourceID=22] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-30 01:12:56.189 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=22] WebURLSchemeTaskProxy::startLoading
+2026-12-30 01:12:56.233 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=22] WebURLSchemeTaskProxy::didReceiveData: Received data during response processing, queuing it.
+2026-12-30 01:12:56.233 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=22] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:12:56.801 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] beginSafeBrowsingCheck: no threat, completing navigationID=26
+2026-12-30 01:12:57.898 Df FitTogether[22492:11abf] [com.apple.WebKit:ResourceLoadStatistics] StorageAccessPromptQuirkController::didUpdateCachedListData: Loaded 1 storage access prompt(s) quirks from WebPrivacy.
+2026-12-30 01:12:58.173 A  FitTogether[22492:11abf] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-30 01:12:58.174 Df FitTogether[22492:11abf] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = com.apple.nsurlsessiond, group_identifier = systemgroup.com.apple.nsurlstoragedresources, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-30 01:12:58.174 A  FitTogether[22492:11abf] (libsystem_containermanager.dylib) container_query_t
+2026-12-30 01:12:58.174 Df FitTogether[22492:11abf] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [com.apple.nsurlsessiond](1), flags = 900000003
+2026-12-30 01:12:58.176 Df FitTogether[22492:11abf] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-30 01:12:58.176 A  FitTogether[22492:11abf] (libsystem_containermanager.dylib) container_copy_object
+2026-12-30 01:12:58.176 Df FitTogether[22492:11abf] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-30 01:13:03.686 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setDocumentLoader: Setting document loader to 4564348928 (was 4564357120)
+2026-12-30 01:13:03.686 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::detachFromFrame
+2026-12-30 01:13:03.686 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, isMainFrame=1] DocumentLoader::stopLoading
+2026-12-30 01:13:03.686 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::transitionToCommitted: Clearing provisional document loader (m_provisionalDocumentLoader=4564348928)
+2026-12-30 01:13:03.686 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setProvisionalDocumentLoader: Setting provisional document loader to 0 (was 4564348928)
+2026-12-30 01:13:03.692 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::didNavigateWithNavigationDataShared:
+2026-12-30 01:13:03.702 E  FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoadStatistics] WebContent[22512] Unable to hide query parameters from script (missing data)
+2026-12-30 01:13:03.703 Df FitTogether[22492:11b40] [com.apple.WebKit:ProcessSuspension] WebContent[22512]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=128, new=1, old=1)
+2026-12-30 01:13:03.703 Df FitTogether[22492:11b40] [com.apple.WebKit:ProcessSuspension] WebContent[22512]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=128, new=1, old=1)
+2026-12-30 01:13:03.710 Df FitTogether[22492:11b40] [com.apple.WebKit:ProcessSuspension] WebContent[22512]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=32, new=1, old=1)
+2026-12-30 01:13:03.711 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::didCommitLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-30 01:13:03.723 E  FitTogether[22492:11abf] [com.apple.WebKit:ResourceLoadStatistics] Failed to request allowed query parameters from WebPrivacy.
+2026-12-30 01:13:03.864 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=27] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-30 01:13:03.864 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=27 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-30 01:13:03.864 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] 0x10f0680e0 - [resourceLoader=0x110015800, frameLoader=0x10f1b8100, frame=0x10f057400, webPageID=8, frameID=4294967297, resourceID=27] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-30 01:13:03.864 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=1, webPageID=8, frameID=4294967297, taskID=27] WebURLSchemeTaskProxy::startLoading
+2026-12-30 01:13:03.870 Df FitTogether[22492:11ae3] [com.apple.UserNotifications:Connections] [com.anuragstpl.fittogether] Getting notification settings (async)
+2026-12-30 01:13:03.922 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=28] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-30 01:13:03.922 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=28 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-30 01:13:03.922 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] 0x10f0680e0 - [resourceLoader=0x11000d800, frameLoader=0x10f1b8100, frame=0x10f057400, webPageID=8, frameID=4294967297, resourceID=28] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-30 01:13:03.922 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=28] WebURLSchemeTaskProxy::startLoading
+2026-12-30 01:13:03.927 Df FitTogether[22492:11b40] [com.apple.WebKit:ProcessSuspension] WebContent[22512]: [webPageID=8] WebPage::freezeLayerTree: Adding a reason to freeze layer tree (reason=128, new=129, old=1)
+2026-12-30 01:13:03.928 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=29] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-30 01:13:03.928 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=29 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-30 01:13:03.928 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] 0x10f0680e0 - [resourceLoader=0x11000e000, frameLoader=0x10f1b8100, frame=0x10f057400, webPageID=8, frameID=4294967297, resourceID=29] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-30 01:13:03.928 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=29] WebURLSchemeTaskProxy::startLoading
+2026-12-30 01:13:03.928 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=22] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:13:03.928 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=22 SubResourceLoader::didFinishLoading
+2026-12-30 01:13:03.931 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=29] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:13:03.931 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=29 SubResourceLoader::didFinishLoading
+2026-12-30 01:13:03.931 Df FitTogether[22492:11b40] [com.apple.WebKit:ProcessSuspension] WebContent[22512]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=128, new=1, old=129)
+2026-12-30 01:13:03.944 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=28] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:13:03.944 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=28 SubResourceLoader::didFinishLoading
+2026-12-30 01:13:03.977 Df FitTogether[22492:11b40] [com.apple.WebKit:ProcessSuspension] WebContent[22512]: [webPageID=8] WebPage::unfreezeLayerTree: Removing a reason to freeze layer tree (reason=1, new=0, old=1)
+2026-12-30 01:13:03.977 Df FitTogether[22492:11b40] [com.apple.WebKit:Layout] WebContent[22512]: [pageID=8, frameID=4294967297, isMainFrame=1] LocalFrameView::fireLayoutRelatedMilestonesIfNeeded: Firing first visually non-empty layout milestone on the main frame
+2026-12-30 01:13:03.977 Df FitTogether[22492:11b40] [com.apple.WebKit:Layout] WebContent[22512]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstVisuallyNonEmptyLayout)
+2026-12-30 01:13:03.977 Df FitTogether[22492:11b40] [com.apple.WebKit:Layout] WebContent[22512]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstVisuallyNonEmptyLayoutForFrame
+2026-12-30 01:13:03.977 Df FitTogether[22492:11b40] [com.apple.WebKit:Layout] WebContent[22512]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::completePageTransitionIfNeeded: dispatching didCompletePageTransition
+2026-12-30 01:13:04.033 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=33] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-30 01:13:04.034 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=33 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-30 01:13:04.034 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] 0x10f0680e0 - [resourceLoader=0x11001d000, frameLoader=0x10f1b8100, frame=0x10f057400, webPageID=8, frameID=4294967297, resourceID=33] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-30 01:13:04.034 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=1, webPageID=8, frameID=4294967297, taskID=33] WebURLSchemeTaskProxy::startLoading
+2026-12-30 01:13:04.039 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::didFinishDocumentLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-30 01:13:04.100 A  FitTogether[22492:11adc] (RunningBoardServices) didChangeInheritances
+2026-12-30 01:13:04.181 Df FitTogether[22492:11ae3] [com.apple.xpc:connection] [0x132c72bc0] activating connection: mach=true listener=false peer=false name=com.apple.usernotifications.listener
+2026-12-30 01:13:04.198 Df FitTogether[22492:11ae3] [com.apple.UserNotifications:Connections] [com.anuragstpl.fittogether] Got notification settings [ hasResult: 1 hasCompletionHandler: 1 ]
+2026-12-30 01:13:05.322 Df FitTogether[22492:11b40] [com.apple.WebKit:Layout] WebContent[22512]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidFirstLayoutForFrame
+2026-12-30 01:13:05.322 Df FitTogether[22492:11b40] [com.apple.WebKit:Layout] WebContent[22512]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstLayout)
+2026-12-30 01:13:05.323 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=1, webPageID=8, frameID=4294967297, taskID=33] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:13:05.323 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=33 SubResourceLoader::didFinishLoading
+2026-12-30 01:13:05.323 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=1, webPageID=8, frameID=4294967297, taskID=27] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:13:05.323 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=27 SubResourceLoader::didFinishLoading
+2026-12-30 01:13:05.325 Df FitTogether[22492:11b40] [com.apple.WebKit:Layout] WebContent[22512]: [webFrameID=4294967297, webPageID=8] WebLocalFrameLoaderClient::dispatchDidReachLayoutMilestone: dispatching DidReachLayoutMilestone (milestones=DidFirstMeaningfulPaint)
+2026-12-30 01:13:05.345 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=36] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-30 01:13:05.345 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=36 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-30 01:13:05.345 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] 0x10f0680e0 - [resourceLoader=0x11000c000, frameLoader=0x10f1b8100, frame=0x10f057400, webPageID=8, frameID=4294967297, resourceID=36] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-30 01:13:05.345 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=1, webPageID=8, frameID=4294967297, taskID=36] WebURLSchemeTaskProxy::startLoading
+2026-12-30 01:13:05.345 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=37] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-30 01:13:05.345 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=37 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-30 01:13:05.345 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] 0x10f0680e0 - [resourceLoader=0x110013800, frameLoader=0x10f1b8100, frame=0x10f057400, webPageID=8, frameID=4294967297, resourceID=37] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-30 01:13:05.345 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=37] WebURLSchemeTaskProxy::startLoading
+2026-12-30 01:13:05.358 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=1, webPageID=8, frameID=4294967297, taskID=36] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:13:05.359 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=36 SubResourceLoader::didFinishLoading
+2026-12-30 01:13:05.376 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=38] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-30 01:13:05.377 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=38 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-30 01:13:05.377 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] 0x10f0680e0 - [resourceLoader=0x110017000, frameLoader=0x10f1b8100, frame=0x10f057400, webPageID=8, frameID=4294967297, resourceID=38] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-30 01:13:05.377 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=1, webPageID=8, frameID=4294967297, taskID=38] WebURLSchemeTaskProxy::startLoading
+2026-12-30 01:13:05.399 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=37] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:13:05.400 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=37 SubResourceLoader::didFinishLoading
+2026-12-30 01:13:05.411 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::setState: main frame load completed
+2026-12-30 01:13:05.418 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]: Memory usage info dump at MainFrameLoadCompleted:
+2026-12-30 01:13:05.418 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   page_count: 1
+2026-12-30 01:13:05.418 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   backforward_cache_page_count: 0
+2026-12-30 01:13:05.418 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   document_count: 1
+2026-12-30 01:13:05.418 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   javascript_gc_heap_capacity_mb: 2
+2026-12-30 01:13:05.418 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   javascript_gc_heap_extra_memory_size_mb: 0
+2026-12-30 01:13:05.418 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   internal_mb: 16
+2026-12-30 01:13:05.418 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   compressed_mb: 2
+2026-12-30 01:13:05.419 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   phys_footprint_mb: 21
+2026-12-30 01:13:05.419 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   resident_size_mb: 138
+2026-12-30 01:13:05.419 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]:   virtual_size_mb: 418719
+2026-12-30 01:13:05.419 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: ProgressTracker::progressCompleted: frameID 4294967297, value 0.799042, tracked frames 1, originating frameID 4294967297, isMainLoad 1
+2026-12-30 01:13:05.419 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: ProgressTracker::finalProgressComplete: value 0.799042, tracked frames 0, originating frameID 4294967297, isMainLoad 1, isMainLoadProgressing 0
+2026-12-30 01:13:05.419 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8 frameID=4294967297 isMainFrame=1] FrameLoader::checkLoadCompleteForThisFrame: Finished frame load
+2026-12-30 01:13:07.466 Df FitTogether[22492:11abf] [com.apple.runningboard:process] Hit the server for a process handle 9d809f9000057dc that resolved to: [app<com.anuragstpl.fittogether((null))>:22492]
+2026-12-30 01:13:07.484 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::didFinishLoadForFrame: frameID=4294967297, isMainFrame=1
+2026-12-30 01:13:07.484 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0c41c0 - NavigationState will release its process network assertion soon because the page load completed
+2026-12-30 01:13:07.485 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec1b0 - [PID=22512, throttler=0x10f0d4150] ProcessThrottler::Activity::invalidate: Ending foreground activity / 'Client navigation'
+2026-12-30 01:13:07.485 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=1, webPageID=8, frameID=4294967297, taskID=38] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:13:07.486 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=38 SubResourceLoader::didFinishLoading
+2026-12-30 01:13:07.486 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::didGeneratePageLoadTiming: url=<private> firstVisualLayout=7.800 firstMeaningfulPaint=9.185 domContentLoaded=7.861 loadEvent=9.242 subresourcesFinished=9.242
+2026-12-30 01:13:07.487 E  FitTogether[22492:11abf] [com.apple.WebKit:ResourceLoadStatistics] Failed to request restricted opener domains from WebPrivacy
+2026-12-30 01:13:07.569 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::didNavigateWithNavigationDataShared:
+2026-12-30 01:13:07.569 Df FitTogether[22492:11abf] [com.apple.WebKit:Loading] 0x103b60e18 - [pageProxyID=7, webPageID=8, PID=22512] WebPageProxy::didSameDocumentNavigationForFrameViaJS: frameID=4294967297, isMainFrame=1, type=2
+2026-12-30 01:13:07.896 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=40] ResourceLoader::willSendRequestInternal: calling completion handler
+2026-12-30 01:13:07.896 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=40 SubResourceLoader::willSendRequestInternal: resource load finished; calling completion handler
+2026-12-30 01:13:07.896 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] 0x10f0680e0 - [resourceLoader=0x11000a000, frameLoader=0x10f1b8100, frame=0x10f057400, webPageID=8, frameID=4294967297, resourceID=40] WebLoaderStrategy::tryLoadingUsingURLSchemeHandler: URL will be handled by a UIProcess URL scheme handler
+2026-12-30 01:13:07.896 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=40] WebURLSchemeTaskProxy::startLoading
+2026-12-30 01:13:08.472 Df FitTogether[22492:11b40] [com.apple.WebKit:Network] WebContent[22512] [schemeHandler=2, webPageID=8, frameID=4294967297, taskID=40] WebURLSchemeTaskProxy::didComplete
+2026-12-30 01:13:08.472 Df FitTogether[22492:11b40] [com.apple.WebKit:ResourceLoading] WebContent[22512]: [pageID=8, frameID=4294967297, resourceID=40 SubResourceLoader::didFinishLoading
+2026-12-30 01:13:10.486 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0c41c0 NavigationState is releasing background process assertion because a page load completed
+2026-12-30 01:13:10.486 Df FitTogether[22492:11abf] [com.apple.WebKit:Process] Dropping network activity on WebProcess with PID 22512
+2026-12-30 01:13:10.486 Df FitTogether[22492:11abf] [com.apple.WebKit:ProcessSuspension] 0x10f0ec240 - [PID=22512, throttler=0x10f0d4150] ProcessThrottler::Activity::invalidate: Ending background activity / 'Page Load'
+2026-12-30 01:13:15.420 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]: PerformanceMonitor::measurePostLoadMemoryUsage: Process was using 22403648 bytes of memory after the page load.
+2026-12-30 01:13:20.422 Df FitTogether[22492:11b40] [com.apple.WebKit:PerformanceLogging] WebContent[22512]: PerformanceMonitor::measurePostLoadCPUUsage: Process was using 0.1% CPU after the page load.
+2026-12-30 01:13:24.395 A  FitTogether[22492:12619] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:24.614 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:24.615 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:24.616 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:24.617 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:24.618 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:24.619 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:24.631 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:24.652 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:25.780 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-30 01:13:25.796 A  FitTogether[22492:12637] (CoreFoundation) Loading Preferences From User Session CFPrefsD

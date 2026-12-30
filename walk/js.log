@@ -1,0 +1,6 @@
+"{\"title\":\"Get fit,\\ntogether.\",\"top\":\"62px\",\"buttons\":[\"Email me a 6-digit code\",\"Apple\",\"Sign in with a password instead\"]}"
+EXCEPTION {"type": "string", "value": "invalid args `profile` for command `advice`: unknown variant `some`, expected one of `sedentary`, `light`, `moderate`, `active`", "description": "invalid args `profile` for command `advice`: unknown variant `some`, expected one of `sedentary`, `light`, `moderate`, `active`"}
+EXCEPTION {"type": "string", "value": "invalid args `profile` for command `adapt`: unknown variant `some`, expected one of `sedentary`, `light`, `moderate`, `active`", "description": "invalid args `profile` for command `adapt`: unknown variant `some`, expected one of `sedentary`, `light`, `moderate`, `active`"}
+"{\"rings\":{\"workout\":0.6666667,\"steps\":0.75,\"water\":0.6,\"overall\":0.67083335,\"label\":\"67%\"},\"streak\":2}"
+"supabase auth 200"
+"Sign in Email  Password  Sign in New here? Create an account Forgot?"
