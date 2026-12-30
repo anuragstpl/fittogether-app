@@ -37,8 +37,15 @@ target['dependencies'] ||= []
   target['dependencies'] << dep unless target['dependencies'].include?(dep)
 end
 
-# Firebase Analytics (usage stats): its config file goes in the app bundle, and its static
-# library needs -ObjC so its Objective-C categories are linked.
+# Firebase Analytics (usage stats): the Swift package goes in the app target (the mobilekit
+# plugin reaches it through the Objective-C runtime), its config file in the app bundle, and
+# -ObjC so its classes are linked even though nothing names them directly.
+spec['packages'] ||= {}
+spec['packages']['Firebase'] = { 'url' => 'https://github.com/firebase/firebase-ios-sdk', 'from' => '13.3.0' }
+%w[FirebaseCore FirebaseAnalyticsCore].each do |product|
+  dep = { 'package' => 'Firebase', 'product' => product }
+  target['dependencies'] << dep unless target['dependencies'].include?(dep)
+end
 fb = File.join(__dir__, '..', 'src-tauri', 'firebase', 'GoogleService-Info.plist')
 if File.exist?(fb)
   FileUtils.cp(fb, File.join(File.dirname(path), 'GoogleService-Info.plist'))

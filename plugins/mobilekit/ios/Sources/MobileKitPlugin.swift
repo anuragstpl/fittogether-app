@@ -1,7 +1,5 @@
 import AuthenticationServices
 import CoreMotion
-import FirebaseAnalytics
-import FirebaseCore
 import StoreKit
 import SwiftRs
 import Tauri
@@ -50,6 +48,37 @@ class AnalyticsScreenArgs: Decodable {
 
 class AnalyticsConsentArgs: Decodable {
   let enabled: Bool
+}
+
+/// Anonymous usage stats. Firebase is linked into the app target (scripts/ios-setup.rb adds the
+/// package and -ObjC), not into this plugin, so it is reached through the Objective-C runtime.
+/// Without Firebase in the app every call here does nothing.
+enum UsageStats {
+  static var ready = false
+
+  static func start() {
+    guard Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil,
+      let app = NSClassFromString("FIRApp") as? NSObject.Type,
+      NSClassFromString("FIRAnalytics") != nil
+    else { return }
+    if app.perform(NSSelectorFromString("defaultApp")) == nil {
+      _ = app.perform(NSSelectorFromString("configure"))
+    }
+    ready = true
+  }
+
+  static func log(_ name: String, _ params: [String: String]?) {
+    guard ready, let a = NSClassFromString("FIRAnalytics") as? NSObject.Type else { return }
+    _ = a.perform(NSSelectorFromString("logEventWithName:parameters:"), with: name, with: params)
+  }
+
+  static func setEnabled(_ on: Bool) {
+    guard ready, let a: AnyClass = NSClassFromString("FIRAnalytics") else { return }
+    let sel = NSSelectorFromString("setAnalyticsCollectionEnabled:")
+    guard let m = class_getClassMethod(a, sel) else { return }
+    typealias Fn = @convention(c) (AnyClass, Selector, Bool) -> Void
+    unsafeBitCast(method_getImplementation(m), to: Fn.self)(a, sel, on)
+  }
 }
 
 struct Tapped: Encodable {}
@@ -135,11 +164,7 @@ class MobileKitPlugin: Plugin, ASWebAuthenticationPresentationContextProviding,
     self.webView = webview
     // Anonymous usage stats. Firebase reads GoogleService-Info.plist from the app bundle; the
     // app's Info.plist turns off IDFV, ad signals and ad-network registration.
-    if FirebaseApp.app() == nil,
-      Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil
-    {
-      FirebaseApp.configure()
-    }
+    UsageStats.start()
     // Renewals and purchases made on another device arrive here; finish them so StoreKit
     // stops re-sending them. The app checks Pro with the server on the next restore.
     updates = Task.detached {
@@ -171,23 +196,19 @@ class MobileKitPlugin: Plugin, ASWebAuthenticationPresentationContextProviding,
 
   @objc public func analyticsEvent(_ invoke: Invoke) throws {
     let args = try invoke.parseArgs(AnalyticsEventArgs.self)
-    if FirebaseApp.app() != nil { Analytics.logEvent(args.name, parameters: args.params.map { $0 as [String: Any] }) }
+    UsageStats.log(args.name, args.params)
     invoke.resolve()
   }
 
   @objc public func analyticsScreen(_ invoke: Invoke) throws {
     let args = try invoke.parseArgs(AnalyticsScreenArgs.self)
-    if FirebaseApp.app() != nil {
-      Analytics.logEvent(
-        AnalyticsEventScreenView,
-        parameters: [AnalyticsParameterScreenName: args.name, AnalyticsParameterScreenClass: args.name])
-    }
+    UsageStats.log("screen_view", ["screen_name": args.name, "screen_class": args.name])
     invoke.resolve()
   }
 
   @objc public func analyticsConsent(_ invoke: Invoke) throws {
     let args = try invoke.parseArgs(AnalyticsConsentArgs.self)
-    if FirebaseApp.app() != nil { Analytics.setAnalyticsCollectionEnabled(args.enabled) }
+    UsageStats.setEnabled(args.enabled)
     invoke.resolve()
   }
 
