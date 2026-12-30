@@ -129,9 +129,9 @@ export function close(): void {
 export async function refresh(name?: string): Promise<void> {
   const e = name ? stack.find((s) => s.name === name) : stack[stack.length - 1];
   if (!e) return;
-  e.screen.leave?.();
-  const screen = registry.get(e.name)!(e.arg);
-  e.screen = screen;
+  // Same screen object, so choices it keeps (a segment, a selected day) survive the redraw.
+  const screen = e.screen;
+  screen.leave?.();
   const scroller = e.el.querySelector(".scroll");
   const top = scroller?.scrollTop ?? 0;
   e.el.innerHTML = await screen.render();
