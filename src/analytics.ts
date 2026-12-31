@@ -19,7 +19,15 @@ export type UsageEvent =
   | "crew_joined"
   | "invite_sent"
   | "cheer_sent"
-  | "data_exported";
+  | "data_exported"
+  | "log_submitted"
+  | "log_updated"
+  | "log_setup"
+  | "plan_built"
+  | "plan_updated"
+  | "tip_open"
+  | "tip_auto"
+  | "resource_open";
 
 type Params = Record<string, string>;
 

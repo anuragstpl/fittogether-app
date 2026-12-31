@@ -2,9 +2,9 @@
 // (`vite build --mode demo`). Nothing here reaches Supabase. The engine (advice, plans,
 // rings) is the real one: in the app, or through the bridge in scripts/store-shots.
 import type { Health } from "./core";
-import type { Crew, Goal, Invite, Log, MemberDay, Profile } from "./supa";
+import type { Crew, CrewLog, Goal, Invite, Log, MemberDay, Profile, Resource, Settings, Tip } from "./supa";
 
-export type { Crew, Goal, Invite, Log, MemberDay, PlanRef, Profile } from "./supa";
+export type { Crew, CrewLog, CustomMetric, Goal, Invite, Log, LogSettings, MemberDay, PlanRef, Profile, Resource, Settings, Tip, TipSettings } from "./supa";
 export { emptyLog, words } from "./supa.ts";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -26,7 +26,15 @@ const profile: Profile = {
   share_progress: true, share_workouts: true, share_steps: true, reminder_time: "07:00",
   onboarded: true, pro_until: null, plan,
 };
-const health: Health = { age: 34, heightCm: 165, weightKg: 68, activity: "light", conditions: ["high_blood_pressure", "knee_pain"], diet: "vegetarian", allergies: ["peanuts"] };
+const health: Health = {
+  age: 34, sex: "female", heightCm: 165, weightKg: 76, activity: "light", activityLevel: "light", conditions: ["high_blood_pressure", "knee_pain"],
+  diet: "vegetarian", diets: ["vegetarian", "low_sugar"], allergies: ["peanuts"], targetKg: 68, targetDate: dayOf(140),
+  goals: ["lose", "toned"], daysPerWeek: 4, minutes: 30, areas: ["glutes", "abs"], scenario: "balanced",
+};
+const settings: Settings = {
+  log: { setup: true, track: ["calories_in", "meals", "weight", "sleep", "steps", "workout", "rest_day", "accomplishment", "notes"], share: { steps: true, workout: true, rest_day: true, accomplishment: true, meals: false, weight: false } },
+  tips: { popups: true },
+};
 
 const crew: Crew = {
   id: "crew1", name: "Morning Movers", owner_id: ME, invite_code: "MOVE-4821",
@@ -98,6 +106,22 @@ export const saveProfile = async (p: Partial<Profile>) => void Object.assign(pro
 export const usernameFree = async (_n: string) => true;
 export const myHealth = () => wait(health);
 export const saveHealth = async (h: Health) => void Object.assign(health, h);
+export const mySettings = () => wait(settings);
+export const saveSettings = async (s: Settings) => void Object.assign(settings, s);
+export const weightOn = async (_d: string) => 75.6;
+export const healthTips = () => wait([] as Tip[]);
+export const resources = () =>
+  wait([
+    { id: "r1", name: "Zero-sugar electrolyte drops", description: "Unflavoured drops for water. No sugar or calories, so they fit a fasting window.", category: "hydration", image_url: null, affiliate_url: "https://example.com/electrolytes", discount_code: "FIT10", sort: 0 },
+    { id: "r2", name: "Resistance band set", description: "Five strengths for glute bridges, band walks and pull-aparts at home.", category: "equipment", image_url: null, affiliate_url: "https://example.com/bands", discount_code: null, sort: 1 },
+  ] as Resource[]);
+export const crewLogs = (_c: string, _d: string) =>
+  wait([
+    { user_id: ME, name: "Maya", color: profile.color, submitted: false, metrics: null },
+    { user_id: "u2", name: "Arjun", color: "#7cc4ff", submitted: true, metrics: { steps: 9120, workout_done: true, workout_name: "Run-walk", sleep_hours: 7.5, accomplishment: "First 3 km without stopping!" } },
+    { user_id: "u3", name: "Sofia", color: "#c7b9ff", submitted: true, metrics: { steps: 7340, rest_day: false, meals: { breakfast: { done: true }, lunch: { done: true } } } },
+    { user_id: "u4", name: "Kenji", color: "#8fe3c6", submitted: false, metrics: null },
+  ] as CrewLog[]);
 export const myLogs = (from: string, to: string) => wait(logs.filter((l) => l.day >= from && l.day <= to));
 export const saveLog = async (l: Log) => {
   const i = logs.findIndex((x) => x.day === l.day);

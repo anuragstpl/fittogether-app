@@ -89,6 +89,45 @@ static EXERCISES: &[Exercise] = &[
     ex!("Swimming, easy", {}, &["Relaxed strokes, steady breathing"]),
     ex!("Mountain climbers", { jumping }, &["Hands under shoulders"]),
     ex!("Mountain climbers, slow", {}, &["Step one knee in at a time"]),
+    // Warm-ups and cardio.
+    ex!("Dynamic warm-up", {}, &["March on the spot and swing your arms", "Arm circles, leg swings and gentle hip circles", "Finish warm, not tired"]),
+    ex!("Brisk walk", {}, &["Fast enough to breathe harder, slow enough to talk", "Swing your arms"]),
+    ex!("Low-impact cardio circuit", {}, &["March, step jacks, punches and side steps, about a minute each", "Keep moving between moves"]),
+    ex!("Cardio intervals", { jumping }, &["1 minute fast (jumping jacks, high knees or a jog), 1 minute easy", "Push in the fast part, recover in the easy part"]),
+    ex!("Low-impact intervals", {}, &["1 minute brisk (fast march or quick step-ups), 1 minute easy", "No jumping needed"]),
+    ex!("High knees", { jumping }, &["Drive your knees up, land softly"]),
+    ex!("Marching high knees", {}, &["March, lifting each knee to hip height"]),
+    ex!("Stair climbing", { deep_knee }, &["Steady pace, use the rail"]),
+    ex!("Rowing machine, easy", {}, &["Push with your legs, then pull with your arms"]),
+    // Strength by body area.
+    ex!("Squat to press", {}, &["Squat to a comfortable depth holding light weights", "Stand up and press them overhead"]),
+    ex!("Bicep curls", {}, &["Elbows tucked at your sides", "Lower slowly"]),
+    ex!("Triceps dips on a chair", {}, &["Hands on a sturdy chair behind you", "Bend your elbows to about 90 degrees"]),
+    ex!("Overhead triceps extension", {}, &["Hold one weight with both hands overhead", "Bend only at the elbows"]),
+    ex!("Resistance band pull-aparts", {}, &["Arms straight in front, pull the band apart", "Squeeze your shoulder blades"]),
+    ex!("Reverse fly, light", {}, &["Hinge forward with a flat back", "Lift light weights out to the sides"]),
+    ex!("Dumbbell floor press", { lying_on_back }, &["Lie on the floor, press the weights up", "Lower until your elbows touch the floor"]),
+    ex!("Lateral raises", {}, &["Light weights, raise to shoulder height", "Lead with your elbows"]),
+    ex!("Front raises", {}, &["Raise light weights in front to shoulder height", "Don't swing"]),
+    ex!("Bicycle crunches", { loaded_spine_flexion, twisting, lying_on_back }, &["Slow and controlled"]),
+    ex!("Clamshells", {}, &["Lie on your side, knees bent", "Open your top knee, keep your feet together"]),
+    ex!("Lateral band walks", {}, &["Band above your knees, slight squat", "Step sideways, keep tension in the band"]),
+    ex!("Fire hydrants", {}, &["On hands and knees", "Lift one bent knee out to the side"]),
+    ex!("Donkey kicks", {}, &["On hands and knees", "Press one heel up towards the ceiling"]),
+    ex!("Hip thrusts", {}, &["Shoulders on a bench or sofa", "Drive your hips up, squeeze at the top"]),
+    ex!("Sumo squat", {}, &["Wide stance, toes turned out", "Sit down to a comfortable depth"]),
+    ex!("Side-lying inner thigh lifts", {}, &["Lie on your side, top foot planted in front", "Lift the bottom leg slowly"]),
+    ex!("Seated pillow squeeze", {}, &["Sit tall with a pillow between your knees", "Squeeze for 5 seconds, release"]),
+    ex!("Calf raises", {}, &["Rise onto your toes, lower slowly", "Hold a wall for balance"]),
+    ex!("Single-leg calf raises", {}, &["One foot at a time, hold a wall"]),
+    // Cool-down stretches.
+    ex!("Hamstring stretch", {}, &["Heel forward, hinge at the hips", "Hold 30 seconds each side"]),
+    ex!("Quad stretch", {}, &["Hold your ankle behind you, knees together", "Hold a wall for balance"]),
+    ex!("Chest opener stretch", {}, &["Hands clasped behind you, lift gently", "Breathe into your chest"]),
+    ex!("Shoulder stretch", {}, &["Bring one arm across your chest", "Hold 20 to 30 seconds each side"]),
+    ex!("Triceps stretch", {}, &["Reach one hand down your back", "Gently press the elbow with the other hand"]),
+    ex!("Figure-4 hip stretch", {}, &["Ankle over the opposite knee", "Sit back gently until you feel the stretch"]),
+    ex!("Inner thigh stretch", {}, &["Sit with the soles of your feet together", "Let your knees drop gently"]),
 ];
 
 fn find(name: &str) -> Option<&'static Exercise> {
@@ -134,6 +173,11 @@ fn alternatives(name: &str) -> &'static [&'static str] {
         "Superman hold" => &["Bird dog"],
         "Hot yoga" => &["Gentle yoga flow"],
         "Glute bridges" => &["Box squat to a chair", "Side-lying leg raises"],
+        "Cardio intervals" => &["Low-impact intervals", "Cycling, easy"],
+        "High knees" => &["Marching high knees"],
+        "Stair climbing" => &["Cycling, easy", "Brisk walk"],
+        "Dumbbell floor press" => &["Incline push-ups", "Push-ups"],
+        "Bicycle crunches" => &["Dead bug", "Bird dog", "Side plank"],
         _ => &["Gentle walk"],
     }
 }
@@ -143,6 +187,9 @@ fn alternatives(name: &str) -> &'static [&'static str] {
 pub struct Move {
     pub name: String,
     pub dose: String,
+    /// "warmup", "main" or "cooldown".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub part: Option<String>,
 }
 
 #[derive(Clone, Debug, Serialize, PartialEq)]
@@ -150,6 +197,7 @@ pub struct Move {
 pub struct AdaptedMove {
     pub name: String,
     pub dose: String,
+    pub part: Option<String>,
     /// The move from the plan that this replaces, if it was swapped.
     pub swapped_from: Option<String>,
     /// "knee pain", "back pain and pregnancy"…
@@ -173,11 +221,11 @@ pub fn adapt(moves: &[Move], p: &HealthProfile) -> Vec<AdaptedMove> {
         .iter()
         .map(|m| {
             let Some(e) = find(&m.name) else {
-                return AdaptedMove { name: m.name.clone(), dose: m.dose.clone(), swapped_from: None, because: None, how: vec![] };
+                return AdaptedMove { name: m.name.clone(), dose: m.dose.clone(), part: m.part.clone(), swapped_from: None, because: None, how: vec![] };
             };
             let bad: Vec<Condition> = conds.iter().copied().filter(|&c| unsuitable(e, c)).collect();
             if bad.is_empty() {
-                return AdaptedMove { name: m.name.clone(), dose: m.dose.clone(), swapped_from: None, because: None, how: e.how.to_vec() };
+                return AdaptedMove { name: m.name.clone(), dose: m.dose.clone(), part: m.part.clone(), swapped_from: None, because: None, how: e.how.to_vec() };
             }
             let swap = alternatives(e.name)
                 .iter()
@@ -187,6 +235,7 @@ pub fn adapt(moves: &[Move], p: &HealthProfile) -> Vec<AdaptedMove> {
             AdaptedMove {
                 name: swap.name.into(),
                 dose: m.dose.clone(),
+                part: m.part.clone(),
                 swapped_from: Some(m.name.clone()),
                 because: Some(join_reasons(&bad)),
                 how: swap.how.to_vec(),
@@ -268,6 +317,11 @@ pub fn tips(c: Condition) -> &'static [&'static str] {
 /// The warning shown on every advice screen.
 pub const STOP_SIGNS: &str = "Stop and get help if you feel chest pain, dizziness, faintness or are very short of breath.";
 
+/// Whether a move is in the library (for tests of generated plans).
+pub fn known(name: &str) -> bool {
+    find(name).is_some()
+}
+
 /// How-to tips for one move by name (empty if unknown).
 pub fn how_to(name: &str) -> Vec<&'static str> {
     find(name).map(|e| e.how.to_vec()).unwrap_or_default()
@@ -279,7 +333,7 @@ mod tests {
     use crate::profile::HealthProfile;
 
     fn m(n: &str, d: &str) -> Move {
-        Move { name: n.into(), dose: d.into() }
+        Move { name: n.into(), dose: d.into(), part: None }
     }
 
     #[test]

@@ -2,7 +2,7 @@
 // what (health details are owner-only; crews see progress through crew_today and friends).
 import { createClient, type Session, type User } from "@supabase/supabase-js";
 import { AUTH_REDIRECT, SUPABASE_KEY, SUPABASE_URL } from "./config";
-import type { Health } from "./core";
+import type { Health, PlanSpec } from "./core";
 import { kit, onMobile, platform } from "./native";
 import { track } from "./analytics";
 
@@ -32,6 +32,8 @@ export interface PlanRef {
   weeks: number;
   /** Doses changed in the plan editor, by weekday (0 = Monday) and move index. */
   overrides?: Record<string, Record<string, string>>;
+  /** For the personal plan (templateId "custom"): what it is built from. */
+  spec?: PlanSpec;
 }
 
 export interface Log {
@@ -46,6 +48,75 @@ export interface Log {
   meals: Record<string, boolean>;
   energy: "low" | "ok" | "good" | "great" | null;
   rest_day: boolean;
+  /** Drafts are saved all day; only submitted logs are shared with the crew. */
+  status?: "draft" | "submitted";
+  submitted_at?: string | null;
+  calories_in?: number | null;
+  calories_burned?: number | null;
+  protein_g?: number | null;
+  carbs_g?: number | null;
+  fat_g?: number | null;
+  /** Breakfast, lunch, snacks, dinner: eaten, and calories typed in. */
+  meal_log?: Record<string, { done?: boolean; kcal?: number | null }>;
+  sleep_hours?: number | null;
+  fasted_hours?: number | null;
+  walked_km?: number | null;
+  accomplishment?: string | null;
+  notes?: string | null;
+  /** Values of custom metrics, by metric id. */
+  custom?: Record<string, number | boolean | string | null>;
+}
+
+export interface CustomMetric {
+  id: string;
+  name: string;
+  kind: "number" | "check" | "text" | "rating";
+  unit?: string;
+}
+export interface LogSettings {
+  /** The track-what pop-up has been answered. */
+  setup?: boolean;
+  track?: string[];
+  share?: Record<string, boolean>;
+  custom?: CustomMetric[];
+}
+export interface TipSettings {
+  notify?: boolean;
+  time?: string;
+  popups?: boolean;
+}
+export interface Settings {
+  log: LogSettings;
+  tips: TipSettings;
+}
+
+export interface CrewLog {
+  user_id: string;
+  name: string;
+  color: string;
+  submitted: boolean;
+  metrics: Record<string, unknown> | null;
+}
+
+export interface Tip {
+  id: string;
+  body: string;
+  topics: string[];
+  goals: string[];
+  diets: string[];
+  resource_id: string | null;
+  resource_category: string | null;
+  resource_label: string | null;
+}
+export interface Resource {
+  id: string;
+  name: string;
+  description: string;
+  category: string;
+  image_url: string | null;
+  affiliate_url: string | null;
+  discount_code: string | null;
+  sort: number;
 }
 
 export interface Crew {
@@ -102,7 +173,7 @@ export interface Invite {
 }
 
 export function emptyLog(day: string): Log {
-  return { day, workout_minutes: 0, workout_done: false, workout_name: null, moves_done: [], distance_km: 0, steps: 0, water_ml: 0, meals: {}, energy: null, rest_day: false };
+  return { day, workout_minutes: 0, workout_done: false, workout_name: null, moves_done: [], distance_km: 0, steps: 0, water_ml: 0, meals: {}, energy: null, rest_day: false, status: "draft", meal_log: {}, custom: {} };
 }
 
 /** Turn Supabase errors into words for people. */
@@ -217,6 +288,26 @@ export async function saveHealth(h: Health): Promise<void> {
   must(await sb.from("health_profiles").upsert({ user_id: u!.id, data: h, updated_at: new Date().toISOString() }));
 }
 
+// ---- settings ---------------------------------------------------------------------------
+
+export async function mySettings(): Promise<Settings> {
+  const rows = must(await sb.from("user_settings").select("log_settings, tip_settings").limit(1)) as { log_settings: LogSettings; tip_settings: TipSettings }[];
+  return { log: rows[0]?.log_settings ?? {}, tips: rows[0]?.tip_settings ?? {} };
+}
+export async function saveSettings(s: Settings): Promise<void> {
+  const u = await user();
+  must(await sb.from("user_settings").upsert({ user_id: u!.id, log_settings: s.log, tip_settings: s.tips, updated_at: new Date().toISOString() }));
+}
+
+// ---- tips and resources ------------------------------------------------------------------
+
+export async function healthTips(): Promise<Tip[]> {
+  return must(await sb.from("health_tips").select("id, body, topics, goals, diets, resource_id, resource_category, resource_label").eq("published", true).order("sort")) as Tip[];
+}
+export async function resources(): Promise<Resource[]> {
+  return must(await sb.from("resources").select("id, name, description, category, image_url, affiliate_url, discount_code, sort").eq("published", true).order("sort").order("name")) as Resource[];
+}
+
 // ---- days ------------------------------------------------------------------------------
 
 export async function myLogs(from: string, to: string): Promise<Log[]> {
@@ -225,6 +316,10 @@ export async function myLogs(from: string, to: string): Promise<Log[]> {
 export async function saveLog(l: Log): Promise<void> {
   const u = await user();
   must(await sb.from("daily_logs").upsert({ ...l, user_id: u!.id, updated_at: new Date().toISOString() }));
+}
+export async function weightOn(day: string): Promise<number | null> {
+  const rows = must(await sb.from("body_logs").select("weight_kg").eq("day", day).limit(1)) as { weight_kg: number }[];
+  return rows[0] ? Number(rows[0].weight_kg) : null;
 }
 export async function weights(from: string): Promise<{ day: string; weight_kg: number }[]> {
   return must(await sb.from("body_logs").select("day, weight_kg").gte("day", from).order("day")) as { day: string; weight_kg: number }[];
@@ -270,6 +365,9 @@ export async function leaveCrew(crewId: string): Promise<void> {
 }
 export async function crewToday(crew: string, day: string): Promise<MemberDay[]> {
   return must(await sb.rpc("crew_today", { crew, d: day })) as MemberDay[];
+}
+export async function crewLogs(crew: string, day: string): Promise<CrewLog[]> {
+  return must(await sb.rpc("crew_logs", { crew, d: day })) as CrewLog[];
 }
 export async function crewWeek(crew: string, monday: string): Promise<{ user_id: string; day: string; state: number }[]> {
   return must(await sb.rpc("crew_week", { crew, monday })) as { user_id: string; day: string; state: number }[];

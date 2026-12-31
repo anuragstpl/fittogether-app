@@ -6,6 +6,7 @@ import {
   cheer,
   createCrew,
   crewFeed,
+  crewLogs,
   crewGoalTotal,
   crewInvites,
   crewPreview,
@@ -20,6 +21,7 @@ import {
   updateCrew,
   words,
   type Crew,
+  type CrewLog,
   type Invite,
   type MemberDay,
 } from "../supa";
@@ -32,25 +34,76 @@ export interface CrewData {
   week: Map<string, number[]>;
   total: number;
   feed: Awaited<ReturnType<typeof crewFeed>>;
+  logs: CrewLog[];
 }
 
 let view: "today" | "week" = "today";
 
 export async function loadCrew(): Promise<CrewData> {
   const crew = currentCrew();
-  if (!crew) return { crew: null, today: [], week: new Map(), total: 0, feed: [] };
+  if (!crew) return { crew: null, today: [], week: new Map(), total: 0, feed: [], logs: [] };
   const d = today();
-  const [members, week, totals, feed] = await Promise.all([
+  const [members, week, totals, feed, logs] = await Promise.all([
     crewToday(crew.id, d),
     crewWeek(crew.id, monday(d)),
     crew.goal_target ? crewGoalTotal(crew.id) : Promise.resolve([]),
     crewFeed(crew.id).catch(() => []),
+    crewLogs(crew.id, d).catch(() => [] as CrewLog[]),
   ]);
   const w = new Map<string, number[]>();
   for (const row of week.sort((a, b) => a.day.localeCompare(b.day))) {
     w.set(row.user_id, [...(w.get(row.user_id) ?? []), row.state]);
   }
-  return { crew, today: members, week: w, total: totals.reduce((a, t) => a + Number(t.total), 0), feed };
+  return { crew, today: members, week: w, total: totals.reduce((a, t) => a + Number(t.total), 0), feed, logs };
+}
+
+/** What a crew mate shared from their submitted daily log, as short chips. */
+export function logChips(m: Record<string, unknown>): string[] {
+  const imperial = (state.profile?.units ?? "imperial") === "imperial";
+  const n = (v: unknown) => Number(v).toLocaleString("en-US");
+  const out: string[] = [];
+  if (m.workout_done) out.push(`Workout done${m.workout_name ? `: ${m.workout_name}` : ""}`);
+  if (m.rest_day) out.push("Rest day");
+  if (m.steps) out.push(`${n(m.steps)} steps`);
+  if (m.walked_km) out.push(imperial ? `${Math.round(Number(m.walked_km) * 0.621371 * 10) / 10} mi walked` : `${Number(m.walked_km)} km walked`);
+  if (m.calories_in) out.push(`${n(m.calories_in)} cal eaten`);
+  if (m.calories_burned) out.push(`${n(m.calories_burned)} cal burned`);
+  if (m.protein_g || m.carbs_g || m.fat_g) out.push(`P ${n(m.protein_g ?? 0)} g · C ${n(m.carbs_g ?? 0)} g · F ${n(m.fat_g ?? 0)} g`);
+  const meals = m.meals as Record<string, { done?: boolean; kcal?: number }> | undefined;
+  if (meals) {
+    const names: Record<string, string> = { breakfast: "Breakfast", lunch: "Lunch", snack: "Snacks", dinner: "Dinner" };
+    const eaten = Object.entries(meals).filter(([, v]) => v?.done).map(([k, v]) => `${names[k] ?? k}${v.kcal ? ` ${n(v.kcal)}` : ""}`);
+    if (eaten.length) out.push(`Ate: ${eaten.join(", ")}`);
+  }
+  if (m.energy) out.push(`Energy: ${({ low: "low", ok: "okay", good: "good", great: "great" } as Record<string, string>)[String(m.energy)] ?? m.energy}`);
+  if (m.weight_kg) out.push(imperial ? `${Math.round(Number(m.weight_kg) * 2.20462)} lb` : `${Number(m.weight_kg)} kg`);
+  if (m.sleep_hours) out.push(`${Number(m.sleep_hours)} h sleep`);
+  if (m.fasted_hours) out.push(`${Number(m.fasted_hours)} h fasted`);
+  if (m.water_ml) out.push(`${Number(m.water_ml) / 1000} L water`);
+  for (const [k, v] of Object.entries((m.custom as Record<string, unknown>) ?? {})) {
+    if (v === null || v === undefined || v === "") continue;
+    out.push(`${k}: ${v === true ? "✓" : v === false ? "–" : v}`);
+  }
+  return out;
+}
+
+function crewLogsCard(c: CrewData): string {
+  if (!c.logs.length) return "";
+  const me = state.profile!.id;
+  const rows = c.logs
+    .map((l) => {
+      const m = l.metrics ?? {};
+      const chips = logChips(m);
+      const words2 = [m.accomplishment ? `<p class="small" style="margin:6px 0 0;line-height:1.4">🏅 ${esc(m.accomplishment)}</p>` : "", m.notes ? `<p class="small muted" style="margin:4px 0 0;line-height:1.4">${esc(m.notes)}</p>` : ""].join("");
+      return `<div class="row" style="align-items:flex-start;padding:10px 0;min-height:0">
+        ${avatar(l.name, l.color)}
+        <div class="grow"><div class="row-title">${l.user_id === me ? "You" : esc(l.name)}</div>
+          ${l.submitted ? (chips.length || words2 ? `<div class="crew-log">${chips.map((x) => `<span>${esc(x)}</span>`).join("")}</div>${words2}` : `<div class="row-sub">Submitted, keeps the details private</div>`) : `<div class="row-sub">Hasn't submitted today's log yet</div>`}
+          ${l.user_id === me && l.submitted ? `<div class="tiny muted" style="margin-top:4px">This is what your crew sees.</div>` : ""}
+        </div></div>`;
+    })
+    .join("");
+  return `<h2 class="h2" style="margin:4px 4px 0">Daily logs</h2><div class="card list">${rows}</div>`;
 }
 
 export function renderCrew(c: CrewData): string {
@@ -118,6 +171,7 @@ export function renderCrew(c: CrewData): string {
       }
       <div class="seg" role="group" aria-label="View"><button data-view="today" aria-pressed="${view === "today"}">Today</button><button data-view="week" aria-pressed="${view === "week"}">This week</button></div>
       <div class="card list">${rows}</div>
+      ${view === "today" ? crewLogsCard(c) : ""}
       ${latest ? `<div class="card coral" style="display:flex;align-items:center;gap:12px;padding:12px 14px">${avatar(latest.name, latest.color)}<span class="grow small" style="font-size:14px;line-height:1.35"><b>${latest.user_id === me ? "You" : esc(latest.name.split(" ")[0])}</b> finished ${esc(latest.workout_name ?? "a workout")}${Number(latest.distance_km) > 0 ? `, ${Number(latest.distance_km)} km` : ""}</span><span class="small" style="font-weight:700;color:var(--coral-ink);display:inline-flex;align-items:center;gap:4px">${icon.heart(true)}${latest.cheers}</span></div>` : ""}
     </div>`;
 }

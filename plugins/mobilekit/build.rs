@@ -9,6 +9,7 @@ const COMMANDS: &[&str] = &[
     "device_info",
     "share_text",
     "open_settings",
+    "open_url",
     "auth_session",
     "apple_sign_in",
     "apple_button",

@@ -1,13 +1,19 @@
 // For you: meals and movement advice built from the health profile (general guidance).
-import { advice, type Advice, type MealPick } from "../core";
+import { advice, caloriePlan, chosenScenario, type Advice, type CaloriePlan, type MealPick } from "../core";
 import { call, inApp } from "../native";
 import { blankHealth, isPro, open, refresh, state } from "../state";
 import { $, $$, addDays, esc, icon, shortDate, sheet, today } from "../ui";
 
 let tab: "meals" | "move" = "meals";
 
-export async function loadForYou(): Promise<Advice> {
-  return advice(state.health ?? blankHealth(), today());
+export interface ForYou extends Advice {
+  calories: CaloriePlan;
+}
+
+export async function loadForYou(): Promise<ForYou> {
+  const h = state.health ?? blankHealth();
+  const [a, calories] = await Promise.all([advice(h, today()), caloriePlan(h, today())]);
+  return { ...a, calories };
 }
 
 const tints: Record<string, string> = { breakfast: "#fff3d6", lunch: "#e3f3f0", snack: "#ffe9e2", dinner: "#ece8ff" };
@@ -19,14 +25,27 @@ function mealCard(m: MealPick): string {
       <div class="split"><span class="tiny" style="font-weight:700;color:var(--muted)">${esc(m.when)}</span><span class="tiny muted">${m.kcal} kcal</span></div>
       <div style="font-size:15px;font-weight:700;margin-top:2px">${esc(m.name)}</div>
       <div class="tiny" style="color:var(--teal-dark);margin-top:3px">${esc(m.why)}</div>
+      ${m.carbs !== undefined ? `<div class="tiny muted" style="margin-top:3px">Protein ${m.protein} g · Carbs ${m.carbs} g · Fat ${m.fat ?? 0} g</div>` : ""}
     </div></div>`;
 }
 
-export function renderForYou(a: Advice): string {
+function calorieCard(a: ForYou): string {
+  const c = a.calories;
+  if (c.kind === "none") return `<button class="card sand" id="cal" style="text-align:left;width:100%" ><b>Your daily calories</b><br><span class="small muted">${esc(c.notes[0] ?? "")}</span></button>`;
+  const sc = chosenScenario(c, state.health);
+  const eat = sc?.eat ?? c.calories;
+  return `<button class="card teal" id="cal" style="display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px 16px">
+    <span class="grow"><span class="small" style="color:var(--on-teal);font-weight:600">Your daily calories</span>
+      <span style="display:block;font-size:18px;font-weight:800;margin-top:2px">Eat ${eat.toLocaleString("en-US")}${sc?.burn ? ` · Burn ${sc.burn.toLocaleString("en-US")}` : ""}</span>
+      <span class="tiny" style="color:var(--on-teal)">${c.kind === "lose" ? `${esc(sc?.title ?? "")}${c.planDate ? ` · on track for ${esc(shortDate(c.planDate))}` : ""}` : c.kind === "gain" ? "A small surplus to build up" : "To keep your weight steady"}</span></span>${icon.next}</button>`;
+}
+
+export function renderForYou(a: ForYou): string {
   const chips = a.plannedAround.length
     ? `<div class="chips" style="gap:6px;align-items:center"><span class="tiny" style="font-weight:600;color:var(--muted2)">Planned around</span>${a.plannedAround.map((c) => `<span class="tag ${c.kind}">${esc(c.label)}</span>`).join("")}</div>`
     : `<p class="small muted">Add health details in your profile to tailor this.</p>`;
   const meals = `
+    ${calorieCard(a)}
     <div class="box3">${a.targets
       .map((t, i) => `<div class="stat" style="${i === 0 ? "background:var(--teal);border-color:var(--teal);color:#fff" : ""}"><span style="${i === 0 ? "color:var(--on-teal)" : ""}">${esc(t.label)}</span><b style="font-size:15px">${esc(t.value)}</b></div>`)
       .join("")}</div>
@@ -46,6 +65,7 @@ export function renderForYou(a: Advice): string {
       ${chips}
       <div class="seg" role="group" aria-label="Section"><button data-tab="meals" aria-pressed="${tab === "meals"}">Meals today</button><button data-tab="move" aria-pressed="${tab === "move"}">Movement</button></div>
       ${tab === "meals" ? meals : move}
+      ${(a.cautions ?? []).map((c) => `<div class="card sun" style="display:flex;gap:10px;font-size:13px;line-height:1.45">${icon.warn}<span>${esc(c)}</span></div>`).join("")}
       <div class="card coral" style="display:flex;gap:10px;font-size:13px;line-height:1.45;color:#5c2516">${icon.warn}<span>${esc(a.warning)}</span></div>
       <button class="card sun" id="week" style="display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:12px 14px">${isPro() ? "" : `<span class="tag pro">PRO</span>`}<span class="grow small" style="font-weight:600;font-size:14px">Full 7-day meal plan and shopping list</span>${icon.next}</button>
       <p class="fine" style="margin:0 4px">${esc(a.disclaimer)}</p>
@@ -54,7 +74,8 @@ export function renderForYou(a: Advice): string {
 
 export function bindForYou(root: HTMLElement): void {
   $$(root, "[data-tab]").forEach((b) => b.addEventListener("click", () => ((tab = b.dataset.tab as typeof tab), refresh())));
-  $(root, "#edit").addEventListener("click", () => open("health"));
+  $(root, "#edit").addEventListener("click", () => open("food", { edit: true }));
+  root.querySelector("#cal")?.addEventListener("click", () => open(state.health?.weightKg ? "yourplan" : "about", { edit: true }));
   $(root, "#week").addEventListener("click", async () => {
     if (!isPro()) return open("pro");
     const start = today();

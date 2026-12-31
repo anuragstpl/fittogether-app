@@ -13,6 +13,8 @@ import "./screens/crew";
 import "./screens/plan";
 import "./screens/workout";
 import "./screens/me";
+import "./screens/resources";
+import { resetLogDay } from "./screens/log";
 
 async function start(): Promise<void> {
   await setupChrome();
@@ -29,7 +31,10 @@ async function start(): Promise<void> {
   document.addEventListener("visibilitychange", async () => {
     if (document.visibilityState !== "visible" || !state.profile?.onboarded) return;
     const day = new Date().toISOString().slice(0, 10);
-    if (state.log && state.log.day !== day) await loadAll().catch(() => {});
+    if (state.log && state.log.day !== day) {
+      await loadAll().catch(() => {});
+      resetLogDay();
+    }
     await syncSteps();
     if (topName() === "tabs") void refresh("tabs");
   });

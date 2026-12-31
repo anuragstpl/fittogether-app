@@ -5,6 +5,8 @@
 
 use fittogether_core::{
     advice::{self, Advice},
+    calories::{self, CaloriePlan},
+    custom::{self, PlanSpec},
     meals::{self, MealPick},
     moves::{self, AdaptedMove, Move},
     progress::{self, DayLog, Rings, Totals},
@@ -72,6 +74,21 @@ fn week_meals(profile: HealthProfile, start: Date) -> Vec<(Date, Vec<MealPick>)>
     meals::week_plan(&profile, start)
 }
 
+#[tauri::command]
+fn calorie_plan(profile: HealthProfile, today: Date) -> CaloriePlan {
+    calories::plan(&profile, today)
+}
+
+#[tauri::command]
+fn custom_week(spec: PlanSpec, week: u32) -> Vec<Option<Session>> {
+    custom::week(&spec, week)
+}
+
+#[tauri::command]
+fn plan_name(spec: PlanSpec) -> String {
+    custom::name(&spec).to_string()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -89,7 +106,10 @@ pub fn run() {
             weekly_minutes,
             on_track,
             water_ml,
-            week_meals
+            week_meals,
+            calorie_plan,
+            custom_week,
+            plan_name
         ])
         .run(tauri::generate_context!())
         .expect("error while running FitTogether");

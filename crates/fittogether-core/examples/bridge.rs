@@ -3,7 +3,7 @@
 //! `<command>\t<JSON args, camelCase as the app sends them>`; one JSON answer per line.
 //! The commands match src-tauri/src/lib.rs.
 
-use fittogether_core::{advice, meals, moves, progress, templates, Date, HealthProfile};
+use fittogether_core::{advice, calories, custom, meals, moves, progress, templates, Date, HealthProfile};
 use serde::de::DeserializeOwned;
 use serde_json::{json, Value};
 use std::io::{self, BufRead, Write};
@@ -26,6 +26,18 @@ fn run(cmd: &str, a: &Value) -> Result<Value, String> {
             to(serde_json::to_value(moves::adapt(&m, &p)))
         }
         "templates" => to(serde_json::to_value(templates::TEMPLATES)),
+        "calorie_plan" => {
+            let p: HealthProfile = arg(a, "profile")?;
+            to(serde_json::to_value(calories::plan(&p, arg(a, "today")?)))
+        }
+        "custom_week" => {
+            let s: custom::PlanSpec = arg(a, "spec")?;
+            to(serde_json::to_value(custom::week(&s, arg(a, "week")?)))
+        }
+        "plan_name" => {
+            let s: custom::PlanSpec = arg(a, "spec")?;
+            Ok(json!(custom::name(&s)))
+        }
         "template_week" => {
             let id: String = arg(a, "id")?;
             let w: u32 = arg(a, "week")?;

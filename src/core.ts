@@ -14,17 +14,99 @@ export type Condition =
   | "thyroid"
   | "pregnancy";
 export type Diet = "everything" | "vegetarian" | "vegan" | "pescatarian" | "halal" | "kosher";
+/** Extra eating preferences, kept in `diets` only (app 1.0.0 reads the single `diet`). */
+export type DietExtra = "keto" | "paleo" | "dairy_free" | "gluten_free" | "organic" | "sugar_free" | "low_sugar" | "intermittent_fasting";
+export type ActivityLevel = "sedentary" | "light" | "moderate" | "active" | "very_active" | "extra_active";
 export type Allergen = "peanuts" | "tree_nuts" | "dairy" | "eggs" | "gluten" | "soy" | "fish" | "shellfish" | "sesame";
 
 export interface Health {
   age?: number | null;
   heightCm?: number | null;
   weightKg?: number | null;
+  /** The four levels app 1.0.0 knows, kept in step with activityLevel. */
   activity?: "sedentary" | "light" | "moderate" | "active";
+  activityLevel?: ActivityLevel | null;
+  sex?: "female" | "male" | null;
   conditions: Condition[];
   diet: Diet;
+  diets?: (Diet | DietExtra)[];
+  fasting?: { start: string; end: string } | null;
   allergies: Allergen[];
+  allergiesOther?: string;
+  targetKg?: number | null;
+  targetBmi?: number | null;
+  targetDate?: string | null;
+  goals?: string[];
+  daysPerWeek?: number | null;
+  minutes?: number | null;
+  areas?: string[];
+  scenario?: "more" | "balanced" | "less" | null;
 }
+
+export const ACTIVITY: [ActivityLevel, string, string][] = [
+  ["sedentary", "Sedentary", "Little or no exercise"],
+  ["light", "Light", "Exercise 1–3 times per week"],
+  ["moderate", "Moderate", "Exercise 4–5 times per week"],
+  ["active", "Active", "Daily exercise or intense exercise 3–4 times per week"],
+  ["very_active", "Very active", "Intense exercise 6–7 times per week"],
+  ["extra_active", "Extra active", "Very intense daily exercise or a physically demanding job"],
+];
+/** The closest of the four old levels, for app 1.0.0. */
+export function legacyActivity(l: ActivityLevel): NonNullable<Health["activity"]> {
+  return l === "very_active" || l === "extra_active" ? "active" : l;
+}
+export const DIET_EXTRAS: [DietExtra, string][] = [
+  ["keto", "Keto"],
+  ["paleo", "Paleo"],
+  ["dairy_free", "Dairy-free"],
+  ["gluten_free", "Gluten-free"],
+  ["organic", "Organic"],
+  ["sugar_free", "Sugar-free"],
+  ["low_sugar", "Low sugar"],
+  ["intermittent_fasting", "Intermittent fasting"],
+];
+/** Hours from the start of a fast to its end ("19:00" to "11:00" is 16). */
+export function fastingHours(start: string, end: string): number | null {
+  const m = (t: string) => {
+    const x = t.match(/^(\d{1,2}):(\d{2})/);
+    return x ? Number(x[1]) * 60 + Number(x[2]) : NaN;
+  };
+  const s = m(start);
+  const e = m(end);
+  if (Number.isNaN(s) || Number.isNaN(e)) return null;
+  const mins = (e + 1440 - s) % 1440;
+  return mins === 0 ? 24 : Math.round((mins / 60) * 10) / 10;
+}
+
+export const GOALS: [string, string][] = [
+  ["lose", "Lose weight"],
+  ["burn_fat", "Burn fat"],
+  ["toned", "Get toned"],
+  ["build_muscle", "Build muscle"],
+  ["strong", "Get stronger"],
+  ["firmness", "Improve body firmness"],
+  ["run", "Run a 5K or 10K"],
+  ["move", "Move every day"],
+  ["blood_sugar", "Lower blood sugar"],
+  ["ease", "Ease back or joint pain"],
+  ["energy", "More energy"],
+];
+export const AREAS: [string, string][] = [
+  ["full", "All / Full body"],
+  ["arms", "Arms"],
+  ["upper_back", "Upper back"],
+  ["lower_back", "Lower back"],
+  ["chest", "Chest"],
+  ["shoulders", "Shoulders"],
+  ["abs", "Abs"],
+  ["hips", "Hips"],
+  ["legs", "Legs"],
+  ["glutes", "Glutes"],
+  ["inner_thighs", "Inner thighs"],
+  ["calves", "Calves"],
+  ["upper", "Upper body"],
+  ["lower", "Lower body"],
+];
 
 export const CONDITIONS: [Condition, string][] = [
   ["high_blood_pressure", "High blood pressure"],
@@ -60,6 +142,7 @@ export const ALLERGENS: [Allergen, string][] = [
 export interface Move {
   name: string;
   dose: string;
+  part?: "warmup" | "main" | "cooldown" | null;
 }
 export interface AdaptedMove extends Move {
   swappedFrom: string | null;
@@ -86,6 +169,8 @@ export interface MealPick {
   name: string;
   kcal: number;
   protein: number;
+  carbs?: number;
+  fat?: number;
   sodium: number;
   why: string;
 }
@@ -94,6 +179,7 @@ export interface Advice {
   targets: { label: string; value: string }[];
   meals: MealPick[];
   movement: { title: string; tips: string[]; swaps: { from: string; to: string }[] }[];
+  cautions?: string[];
   warning: string;
   disclaimer: string;
 }
@@ -120,7 +206,57 @@ export interface Totals {
   steps: number;
 }
 
+export interface Scenario {
+  key: "more" | "balanced" | "less";
+  title: string;
+  eat: number;
+  burn: number;
+}
+export interface CaloriePlan {
+  kind: "lose" | "gain" | "maintain" | "none";
+  bmi: number | null;
+  bmiLabel: string | null;
+  bmr: number;
+  tdee: number;
+  targetKg: number | null;
+  targetBmi: number | null;
+  changeKg: number;
+  weeks: number | null;
+  perWeekKg: number;
+  deficit: number;
+  calories: number;
+  floor: number;
+  realistic: boolean;
+  suggestedDate: string | null;
+  planDate: string | null;
+  scenarios: Scenario[];
+  notes: string[];
+}
+export interface PlanSpec {
+  goals: string[];
+  days: number;
+  minutes: number;
+  areas: string[];
+  level?: string;
+}
+
 // ---- commands --------------------------------------------------------------------------
+
+export function caloriePlan(profile: Health, today: string): Promise<CaloriePlan> {
+  return inApp ? call("calorie_plan", { profile, today }) : Promise.resolve(fake.calories(profile, today));
+}
+export function customWeek(spec: PlanSpec, week: number): Promise<(Session | null)[]> {
+  return inApp ? call("custom_week", { spec, week }) : Promise.resolve(fake.week());
+}
+export function planName(spec: PlanSpec): Promise<string> {
+  return inApp ? call("plan_name", { spec }) : Promise.resolve("Your plan");
+}
+/** The daily calories to eat for the way someone picked (balanced unless they chose). */
+export function chosenScenario(c: CaloriePlan, h: Health | null): Scenario | null {
+  if (c.kind !== "lose") return null;
+  const want = h?.scenario ?? "balanced";
+  return c.scenarios.find((s) => s.key === want) ?? c.scenarios[1] ?? null;
+}
 
 export function advice(profile: Health, day: string): Promise<Advice> {
   return inApp ? call("advice", { profile, day }) : Promise.resolve(fake.advice(profile));
@@ -166,7 +302,39 @@ export function onTrack(done: number, target: number, start: string, end: string
 
 // ---- browser stand-in -----------------------------------------------------------------
 
+const FACTOR: Record<ActivityLevel, number> = { sedentary: 1.2, light: 1.375, moderate: 1.465, active: 1.55, very_active: 1.725, extra_active: 1.9 };
+
 const fake = {
+  // A short copy of crates/fittogether-core/src/calories.rs for design work in a browser.
+  calories(p: Health, today: string): CaloriePlan {
+    const kg = p.weightKg ?? 0;
+    const cm = p.heightCm ?? 0;
+    const none: CaloriePlan = { kind: "none", bmi: null, bmiLabel: null, bmr: 0, tdee: 0, targetKg: null, targetBmi: null, changeKg: 0, weeks: null, perWeekKg: 0, deficit: 0, calories: 0, floor: 1200, realistic: true, suggestedDate: null, planDate: null, scenarios: [], notes: ["Add your age, height and weight to see your daily calories."] };
+    if (!kg || !cm || !p.age) return none;
+    const bmr = 10 * kg + 6.25 * cm - 5 * p.age + (p.sex === "male" ? 5 : p.sex === "female" ? -161 : -78);
+    const tdee = Math.round(bmr * FACTOR[p.activityLevel ?? (p.activity as ActivityLevel) ?? "light"]);
+    const m2 = (cm / 100) ** 2;
+    const target = p.targetKg ?? (p.targetBmi ? p.targetBmi * m2 : null);
+    const floor = p.sex === "male" ? 1500 : p.sex === "female" ? 1200 : 1350;
+    const change = target ? kg - target : 0;
+    const plan: CaloriePlan = { ...none, kind: "maintain", bmi: Math.round((kg / m2) * 10) / 10, bmiLabel: "", bmr: Math.round(bmr), tdee, calories: tdee, floor, targetKg: target, targetBmi: target ? Math.round((target / m2) * 10) / 10 : null, changeKg: Math.round(change * 10) / 10, notes: [] };
+    if (change < 0.5) return plan;
+    const lb = change / 0.453592;
+    const weeksAsked = p.targetDate ? (new Date(p.targetDate).getTime() - new Date(today).getTime()) / 6048e5 : 0;
+    const weeks = Math.max(1, weeksAsked > 0 && lb / weeksAsked <= 1.5 ? weeksAsked : Math.ceil(lb / 1));
+    const deficit = Math.round((((lb / weeks) * 500) / 10)) * 10;
+    const sc = (share: number, key: Scenario["key"], title: string): Scenario => {
+      let burn = Math.round((deficit * share) / 10) * 10;
+      let eat = tdee - (deficit - burn);
+      if (eat < floor) {
+        burn += floor - eat;
+        eat = floor;
+      }
+      return { key, title, eat: Math.round(eat / 10) * 10, burn };
+    };
+    const scenarios = [sc(0.6, "more", "Eat more, move more"), sc(0.3, "balanced", "Balanced approach"), sc(0, "less", "Eat less, move less")];
+    return { ...plan, kind: "lose", weeks: Math.round(weeks), perWeekKg: Math.round((lb / weeks) * 0.453592 * 100) / 100, deficit, scenarios, calories: scenarios[2].eat, realistic: weeksAsked > 0 && weeks === weeksAsked };
+  },
   templates: [
     { id: "c25k", name: "Couch to 5K", weeks: 8, daysPerWeek: 3, level: "Beginner", category: "run", summary: "8 weeks · 3 days a week" },
     { id: "10k", name: "Spring 10K", weeks: 8, daysPerWeek: 4, level: "Intermediate", category: "run", summary: "8 weeks · 4 days a week" },

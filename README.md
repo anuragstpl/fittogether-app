@@ -8,14 +8,18 @@ engine and the same Supabase backend on both phones.
 
 | Part | Where | What it does |
 | --- | --- | --- |
-| Screens | `src/` (TypeScript, no framework) | Sign-in, onboarding, Today, Crew, Plan, For you, workout player, progress, profile, Pro |
-| Engine | `crates/fittogether-core` (Rust, unit-tested) | Health-aware meals and move swaps, plan templates, rings, streaks, totals |
+| Screens | `src/` (TypeScript, no framework) | Sign-in, onboarding (you, about you, food & health, goals, your plan), Today, Crew, Daily log, Plan, For you, workout player, progress, profile, tips, recommended resources, Pro |
+| Engine | `crates/fittogether-core` (Rust, unit-tested) | Calorie plan (BMI, Mifflin-St Jeor, TDEE, deficit scenarios), health-aware meals for several diets and fasting windows, the personal workout plan (1–7 days, focus areas, warm-up/workout/cool-down), move swaps, templates, rings, streaks |
+| Admin | `admin/index.html` (served at /fittogether/admin/) | Health tips and recommended products; only emails in `public.admins` can change anything |
 | App shell | `src-tauri` | Tauri commands that expose the engine to the screens |
 | Native bits | `plugins/mobilekit` | One plugin, two halves: Kotlin (Android) and Swift (iOS) for safe areas, share sheet, sign-in sheet, Sign in with Apple, steps, subscriptions |
 | Backend | `supabase/` | Tables with row-level security, crew functions, `send-invite` and `delete-account` edge functions |
 
 Health details, weight and daily logs are readable only by their owner. Crew members see
-progress through database functions that respect each person's sharing switches.
+progress through database functions that respect each person's sharing switches: from the
+daily log, only the metrics someone shares, and only once they submit that day's log
+(`crew_logs`). See `docs/feedback-2026-12-31.md` for the 1.1 changes and
+`supabase/tests/daily_log_privacy_check.sql` for the privacy check.
 
 ## One version, both stores
 

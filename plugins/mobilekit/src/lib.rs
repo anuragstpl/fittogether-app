@@ -4,6 +4,7 @@
 //! - `get_layout` -> `{ top, bottom, banner }` in CSS px; also sent as the `layout` event
 //! - `set_system_bars { dark }`, `keep_awake { on }`, `device_info`, `request_review`, `open_settings`
 //! - `share_text { text, title }`: the system share sheet (invite links)
+//! - `open_url { url }`: an https page in the phone's browser (recommended products)
 //! - `auth_session { url, scheme }` -> `{ url }`: sign-in page in an in-app browser that
 //!   returns to the app (ASWebAuthenticationSession on iOS, a Custom Tab on Android)
 //! - `apple_sign_in { nonce }` -> `{ idToken, givenName, familyName }` (iOS only)

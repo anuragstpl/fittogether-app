@@ -5,7 +5,10 @@ import { streak, totals, weeklyMinutes, type DayLog } from "../core";
 import { kit, onMobile, platform, shareText } from "../native";
 import { setUsageStats, usageStatsOn } from "../analytics";
 import { close, isPro, open, refresh, register, root, state } from "../state";
-import { deleteAccount, exportMyData, myGoals, myLogs, saveProfile, sb, setPassword, signOut, weights, words, type Log } from "../supa";
+import { deleteAccount, exportMyData, myGoals, myLogs, saveProfile, saveSettings, sb, setPassword, signOut, weights, words, type Log } from "../supa";
+import { trackSheet } from "./log";
+import { scheduleTips } from "../tips";
+import { tracked, isShared, metricLabel } from "../metrics";
 import { $, $$, addDays, avatar, busy, confirmSheet, esc, icon, monday, sheet, shortDate, today, toast } from "../ui";
 
 const toDayLog = (l: Log): DayLog => ({
@@ -102,9 +105,12 @@ register("profile", () => ({
     const p = state.profile!;
     const u = (await sb.auth.getUser()).data.user;
     const h = state.health;
-    const healthLine = h ? [h.conditions.length ? `${h.conditions.length} condition${h.conditions.length > 1 ? "s" : ""}` : "no conditions", h.diet === "everything" ? "" : h.diet, h.allergies.length ? `${h.allergies.length} allerg${h.allergies.length > 1 ? "ies" : "y"}` : ""].filter(Boolean).join(" · ") : "Not set up";
-    const sw = (key: "share_progress" | "share_workouts" | "share_steps", label: string) =>
-      `<div class="row"><span class="grow" style="font-size:15px;font-weight:600">${label}</span><button class="switch" role="switch" data-share="${key}" aria-checked="${p[key]}" aria-label="${label}"></button></div>`;
+    const healthLine = h ? [h.conditions.length ? `${h.conditions.length} condition${h.conditions.length > 1 ? "s" : ""}` : "no conditions", (h.diets?.length ?? 0) || h.diet !== "everything" ? `${Math.max(h.diets?.length ?? 0, 1)} food choice${(h.diets?.length ?? 0) > 1 ? "s" : ""}` : "", h.allergies.length || h.allergiesOther ? "allergies" : ""].filter(Boolean).join(" · ") : "Not set up";
+    const tr = tracked(state.settings.log, h);
+    const shared = tr.filter((k) => isShared(state.settings.log, k)).map((k) => metricLabel(k, state.settings.log));
+    const tips = state.settings.tips;
+    const navRow = (id: string, title: string, sub = "") =>
+      `<button class="row" id="${id}" style="min-height:${sub ? 56 : 52}px"><span class="grow"><span class="row-title" style="font-weight:600">${title}</span>${sub ? `<span class="row-sub" style="display:block">${esc(sub)}</span>` : ""}</span>${icon.next}</button>`;
     return `
       <div class="topbar"><button class="icon-btn back" data-close aria-label="Back">${icon.back}</button></div>
       <div class="scroll">
@@ -115,21 +121,36 @@ register("profile", () => ({
         </div>
         <section class="card list">
           <div class="section-label" style="padding:10px 0 2px">What your crews see</div>
-          ${sw("share_progress", "Daily progress")}
-          ${sw("share_workouts", "Workout names & times")}
-          ${sw("share_steps", "Steps & water")}
-          <div class="row"><span class="grow" style="font-size:15px;font-weight:600">Health details & weight</span><span class="small muted" style="display:inline-flex;gap:5px;align-items:center;font-weight:700">${icon.lock}Never shared</span></div>
+          <div class="row"><span class="grow"><span class="row-title" style="font-weight:600">Workout progress</span><span class="row-sub" style="display:block">Your rings and when you finish a workout</span></span><button class="switch" role="switch" data-share="share_progress" aria-checked="${p.share_progress}" aria-label="Share workout progress"></button></div>
+          ${navRow("log-share", "From your daily log", shared.length ? shared.join(", ") : "Nothing shared")}
+          <div class="row"><span class="grow" style="font-size:15px;font-weight:600">Health details</span><span class="small muted" style="display:inline-flex;gap:5px;align-items:center;font-weight:700">${icon.lock}Never shared</span></div>
         </section>
-        ${onMobile ? `<section class="card list">
-          <div class="row"><span class="grow"><span class="row-title" style="font-weight:600">Share usage stats</span><span class="row-sub" style="display:block">Which screens and features get used, without your name or health details. Helps us improve FitTogether.</span></span><button class="switch" role="switch" id="usage" aria-checked="${usageStatsOn()}" aria-label="Share usage stats"></button></div>
-        </section>` : ""}
         <section class="card list">
-          <button class="row" id="health" style="min-height:56px"><span class="grow"><span class="row-title" style="font-weight:600">Health profile</span><span class="row-sub" style="display:block">${esc(healthLine)}</span></span>${icon.next}</button>
+          <div class="section-label" style="padding:10px 0 2px">Your plan</div>
+          ${navRow("about", "About you", h?.weightKg ? "Body, activity and target" : "Add your details")}
+          ${navRow("health", "Food & health", healthLine)}
+          ${navRow("goals", "Goals & workouts", h?.goals?.length ? `${h.goals.length} goal${h.goals.length > 1 ? "s" : ""} · ${h.daysPerWeek ?? 3} a week · ${h.minutes ?? 30} min` : "Pick your goals")}
+          ${navRow("calories", "Calorie plan")}
+          ${navRow("track", "Daily log", `Tracking ${tr.length} thing${tr.length === 1 ? "" : "s"}`)}
+        </section>
+        <section class="card list">
+          <div class="section-label" style="padding:10px 0 2px">Health tips</div>
+          <div class="row"><span class="grow"><span class="row-title" style="font-weight:600">Daily tip notification</span></span>${tips.notify ? `<input type="time" id="tip-time" value="${esc(tips.time ?? "09:00")}" style="border:0;background:none;font-size:15px;color:var(--muted)">` : ""}<button class="switch" role="switch" id="tip-notify" aria-checked="${!!tips.notify}" aria-label="Daily tip notification"></button></div>
+          <div class="row"><span class="grow"><span class="row-title" style="font-weight:600">Tips now and then in the app</span></span><button class="switch" role="switch" id="tip-pop" aria-checked="${tips.popups !== false}" aria-label="Occasional tip pop-ups"></button></div>
+          <p class="fine" style="padding:2px 0 10px;margin:0">The lightbulb on Today always shows today's tip.</p>
+        </section>
+        <section class="card list">
+          ${navRow("resources", "Recommended resources", "Products we recommend")}
+        </section>
+        <section class="card list">
           <button class="row" id="you"><span class="grow" style="font-size:15px;font-weight:600">Name, username & colour</span>${icon.next}</button>
           <button class="row" id="password"><span class="grow" style="font-size:15px;font-weight:600">Set a password</span>${icon.next}</button>
           <div class="row"><span class="grow" style="font-size:15px;font-weight:600">Workout reminder</span><input type="time" id="remind" value="${esc(p.reminder_time?.slice(0, 5) ?? "")}" style="border:0;background:none;font-size:15px;color:var(--muted)"></div>
           <button class="row" id="steps"><span class="grow" style="font-size:15px;font-weight:600">Steps from my phone</span><span class="small" style="color:var(--teal-dark);font-weight:700">${onMobile ? "Check" : "On your phone"}</span></button>
         </section>
+        ${onMobile ? `<section class="card list">
+          <div class="row"><span class="grow"><span class="row-title" style="font-weight:600">Share usage stats</span><span class="row-sub" style="display:block">Which screens and features get used, without your name or health details. Helps us improve FitTogether.</span></span><button class="switch" role="switch" id="usage" aria-checked="${usageStatsOn()}" aria-label="Share usage stats"></button></div>
+        </section>` : ""}
         <section class="card list">
           <button class="row" id="export"><span class="grow" style="font-size:15px;font-weight:600">Download my data</span></button>
           <button class="row" id="delete"><span class="grow" style="font-size:15px;font-weight:700;color:#b23c1f">Delete my account</span></button>
@@ -142,7 +163,43 @@ register("profile", () => ({
     const p = state.profile!;
     $$(r, "[data-close]").forEach((b) => b.addEventListener("click", close));
     $(r, "#pro")?.addEventListener("click", () => open("pro"));
-    $(r, "#health").addEventListener("click", () => open("health"));
+    $(r, "#about").addEventListener("click", () => open("about", { edit: true }));
+    $(r, "#health").addEventListener("click", () => open("food", { edit: true }));
+    $(r, "#goals").addEventListener("click", () => open("goals", { edit: true }));
+    $(r, "#calories").addEventListener("click", () => open("yourplan", { edit: true }));
+    $(r, "#track").addEventListener("click", () => trackSheet(false));
+    $(r, "#log-share").addEventListener("click", () => trackSheet(false));
+    $(r, "#resources").addEventListener("click", () => open("resources"));
+    const tipSave = async () => {
+      const t = state.settings.tips;
+      await scheduleTips(!!t.notify, t.time ?? "09:00");
+      await saveSettings(state.settings);
+    };
+    $(r, "#tip-notify").addEventListener("click", (e) =>
+      busy(e.currentTarget as HTMLButtonElement, async () => {
+        const t = state.settings.tips;
+        t.notify = !t.notify;
+        t.time = t.time ?? "09:00";
+        await tipSave();
+        toast(t.notify ? `Daily tip at ${t.time}` : "Tip notifications off");
+        await refresh();
+      }, words),
+    );
+    r.querySelector<HTMLInputElement>("#tip-time")?.addEventListener("change", (e) =>
+      busy(null, async () => {
+        state.settings.tips.time = (e.target as HTMLInputElement).value || "09:00";
+        await tipSave();
+        toast(`Daily tip at ${state.settings.tips.time}`);
+      }, words),
+    );
+    $(r, "#tip-pop").addEventListener("click", (e) =>
+      busy(e.currentTarget as HTMLButtonElement, async () => {
+        const t = state.settings.tips;
+        t.popups = t.popups === false;
+        await saveSettings(state.settings);
+        (e.currentTarget as HTMLElement).setAttribute("aria-checked", String(t.popups));
+      }, words),
+    );
     $(r, "#you").addEventListener("click", () => open("you-edit"));
     $(r, "#password").addEventListener("click", () =>
       sheet(
@@ -166,7 +223,7 @@ register("profile", () => ({
     $$(r, "[data-share]").forEach((b) =>
       b.addEventListener("click", () =>
         busy(b as HTMLButtonElement, async () => {
-          const k = b.dataset.share as "share_progress" | "share_workouts" | "share_steps";
+          const k = b.dataset.share as "share_progress";
           const v = !p[k];
           await saveProfile({ [k]: v });
           p[k] = v;

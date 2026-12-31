@@ -14,6 +14,10 @@ class AwakeArgs: Decodable {
   let on: Bool
 }
 
+class OpenUrlArgs: Decodable {
+  let url: String
+}
+
 class ShareTextArgs: Decodable {
   let text: String
   let title: String?
@@ -266,6 +270,19 @@ class MobileKitPlugin: Plugin, ASWebAuthenticationPresentationContextProviding,
       sheet.popoverPresentationController?.sourceRect = CGRect(
         x: vc.view.bounds.midX, y: vc.view.bounds.maxY - 80, width: 1, height: 1)
       vc.present(sheet, animated: true)
+      invoke.resolve()
+    }
+  }
+
+  /// Opens a web page (a recommended product) in Safari. https only.
+  @objc public func openUrl(_ invoke: Invoke) throws {
+    let args = try invoke.parseArgs(OpenUrlArgs.self)
+    guard args.url.hasPrefix("https://"), let url = URL(string: args.url) else {
+      invoke.reject("Only https links can be opened")
+      return
+    }
+    DispatchQueue.main.async {
+      UIApplication.shared.open(url)
       invoke.resolve()
     }
   }

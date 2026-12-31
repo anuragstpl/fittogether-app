@@ -56,6 +56,11 @@ class AwakeArgs {
 }
 
 @InvokeArg
+class OpenUrlArgs {
+    var url: String = ""
+}
+
+@InvokeArg
 class ShareTextArgs {
     var text: String = ""
     var title: String = ""
@@ -123,6 +128,23 @@ class MobileKitPlugin(private val activity: Activity) : Plugin(activity) {
             val inv = pendingAuth ?: return
             pendingAuth = null
             inv.resolve(JSObject().apply { put("url", url) })
+        }
+    }
+
+    // ---- Links ---------------------------------------------------------------------------
+
+    /** Opens a web page (a recommended product) in the phone's browser. https only. */
+    @Command
+    fun openUrl(invoke: Invoke) {
+        val args = invoke.parseArgs(OpenUrlArgs::class.java)
+        if (!args.url.startsWith("https://")) return invoke.reject("Only https links can be opened")
+        activity.runOnUiThread {
+            try {
+                activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(args.url)))
+                invoke.resolve()
+            } catch (e: Exception) {
+                invoke.reject(e.message ?: "Couldn't open the link")
+            }
         }
     }
 

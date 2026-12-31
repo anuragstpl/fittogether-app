@@ -33,7 +33,44 @@ pub const TEMPLATES: &[Template] = &[
 ];
 
 fn mv(n: &str, d: impl Into<String>) -> Move {
-    Move { name: n.into(), dose: d.into() }
+    Move { name: n.into(), dose: d.into(), part: None }
+}
+
+pub(crate) fn part(n: &str, d: impl Into<String>, p: &str) -> Move {
+    Move { name: n.into(), dose: d.into(), part: Some(p.into()) }
+}
+
+fn is_warmup(n: &str) -> bool {
+    let n = n.to_lowercase();
+    n.contains("warm-up") || n == "cycling, easy" || n == "cat-cow"
+}
+
+fn is_cooldown(n: &str) -> bool {
+    let n = n.to_lowercase();
+    n.contains("stretch") || n.contains("cool-down") || n == "foam roll" || n == "child's pose"
+}
+
+/// Every workout gets a warm-up, the main part and a cool-down, tagged so the screens can
+/// show them as three sections. Missing ends are added (and counted in the minutes).
+pub fn three_part(mut s: Session) -> Session {
+    let on_foot = s.moves.iter().any(|m| {
+        let n = m.name.to_lowercase();
+        n.contains("run") || n.contains("walk")
+    });
+    if !s.moves.first().map(|m| is_warmup(&m.name)).unwrap_or(false) {
+        s.moves.insert(0, mv(if on_foot { "Warm-up walk" } else { "Dynamic warm-up" }, "5 min"));
+        s.minutes += 5;
+    }
+    if s.moves.len() < 2 || !s.moves.last().map(|m| is_cooldown(&m.name)).unwrap_or(false) {
+        s.moves.push(mv("Cool-down stretch", "5 min"));
+        s.minutes += 5;
+    }
+    let n = s.moves.len();
+    let first_cool = (1..n).rev().take_while(|&i| is_cooldown(&s.moves[i].name)).last().unwrap_or(n - 1);
+    for (i, m) in s.moves.iter_mut().enumerate() {
+        m.part = Some(if i == 0 { "warmup" } else if i >= first_cool { "cooldown" } else { "main" }.into());
+    }
+    s
 }
 
 fn s(title: &str, minutes: u32, moves: Vec<Move>) -> Option<Session> {
@@ -86,7 +123,7 @@ pub fn week(id: &str, week: u32) -> Option<Vec<Option<Session>>> {
         }
         _ => return None,
     };
-    Some(days)
+    Some(days.into_iter().map(|d| d.map(three_part)).collect())
 }
 
 pub fn template(id: &str) -> Option<&'static Template> {
@@ -115,11 +152,22 @@ mod tests {
     }
 
     #[test]
+    fn every_workout_has_three_parts() {
+        for t in TEMPLATES {
+            for d in week(t.id, 1).unwrap().into_iter().flatten() {
+                assert_eq!(d.moves[0].part.as_deref(), Some("warmup"), "{} {}", t.id, d.title);
+                assert_eq!(d.moves.last().unwrap().part.as_deref(), Some("cooldown"), "{} {}", t.id, d.title);
+                assert!(d.moves.iter().any(|m| m.part.as_deref() == Some("main")), "{} {}", t.id, d.title);
+            }
+        }
+    }
+
+    #[test]
     fn running_plans_progress() {
         let early = week("10k", 1).unwrap()[5].clone().unwrap();
         let late = week("10k", 6).unwrap()[5].clone().unwrap();
-        assert_eq!(early.moves[0].dose, "6 km");
-        assert_eq!(late.moves[0].dose, "11 km");
+        assert_eq!(early.moves[1].dose, "6 km");
+        assert_eq!(late.moves[1].dose, "11 km");
         let c25k_last = week("c25k", 8).unwrap()[0].clone().unwrap();
         assert_eq!(c25k_last.moves[1].dose, "25 min");
     }

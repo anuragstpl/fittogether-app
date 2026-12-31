@@ -34,7 +34,15 @@ export const icon = {
   prev: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h2v14H7zM20 5v14L10 12z"/></svg>`,
   skip: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 5h2v14h-2zM4 5v14l10-7z"/></svg>`,
   share: P("M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6", 2.2),
+  /** The Log button: three rings, like the FitTogether mark. */
+  target: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>`,
+  bulb: P("M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z", 2.1),
+  tag: P("M3 12V4h8l10 10-8 8L3 12zM7.5 7.5h.01", 2.1),
+  link: P("M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1", 2.1),
 };
+
+/** Warm-up, workout and cool-down, as the labels between the moves. */
+export const PART_LABEL: Record<string, string> = { warmup: "WARM-UP", main: "WORKOUT", cooldown: "COOL-DOWN" };
 
 export const logo = `<svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="#ffd166" stroke-width="4"/><circle cx="19" cy="11" r="8" fill="none" stroke="#ff8a66" stroke-width="4"/></svg>`;
 

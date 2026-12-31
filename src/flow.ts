@@ -2,15 +2,16 @@
 import { waterTarget } from "./core";
 import { onMobile, stepsToday } from "./native";
 import { blankHealth, root, state } from "./state";
-import { emptyLog, invitesForMe, myCrews, myHealth, myLogs, myProfile, saveLog, saveProfile, session } from "./supa";
+import { emptyLog, invitesForMe, myCrews, myHealth, myLogs, myProfile, mySettings, saveLog, saveProfile, session } from "./supa";
 import { today } from "./ui";
 import { track } from "./analytics";
 
 export async function loadAll(): Promise<void> {
-  const [profile, health, crews] = await Promise.all([myProfile(), myHealth(), myCrews()]);
+  const [profile, health, crews, settings] = await Promise.all([myProfile(), myHealth(), myCrews(), mySettings().catch(() => ({ log: {}, tips: {} }))]);
   state.profile = profile;
   state.health = health;
   state.crews = crews;
+  state.settings = settings;
   if (!state.crewId || !crews.some((c) => c.id === state.crewId)) state.crewId = crews[0]?.id ?? null;
   state.waterGoal = await waterTarget(health ?? blankHealth());
   const d = today();
@@ -48,8 +49,8 @@ export async function afterSignIn(givenName?: string): Promise<void> {
 export async function route(): Promise<void> {
   const p = state.profile!;
   if (!p.username || !p.display_name) return root("you");
-  if (!state.health) return root("health", { step: true });
-  if (!p.onboarded) return root("goals");
+  if (!state.health) return root("about", { step: true });
+  if (!p.onboarded) return root("goals", { step: true });
   return root("tabs");
 }
 

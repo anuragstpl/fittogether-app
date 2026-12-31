@@ -108,7 +108,8 @@ html.browser #app {
   gap: 12px;
 }
 .with-nav .scroll {
-  padding-bottom: 16px;
+  /* room under the last card for the raised Log button */
+  padding-bottom: 40px;
 }
 .pad {
   padding-left: 20px;
@@ -282,6 +283,7 @@ a.row {
   gap: 8px;
   width: 100%;
   padding: 0 16px;
+  flex-shrink: 0;
 }
 .btn:disabled {
   opacity: 0.55;
@@ -481,7 +483,7 @@ a.row {
 /* ---- nav ------------------------------------------------------------------------------ */
 .nav {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   height: calc(64px + var(--bottom));
   padding-bottom: var(--bottom);
   border-top: 1px solid var(--line);
@@ -503,6 +505,30 @@ a.row {
 .nav button[aria-current="page"] {
   color: var(--teal);
   font-weight: 800;
+}
+/* The daily log: the centre button, raised and ringed like the FitTogether mark. */
+.nav .log-btn {
+  position: relative;
+  color: var(--teal-dark);
+  font-weight: 800;
+}
+.nav .log-btn .bullseye {
+  width: 58px;
+  height: 58px;
+  margin-top: -26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: radial-gradient(circle, var(--sun) 0 34%, var(--coral) 35% 62%, var(--teal) 63% 100%);
+  box-shadow: 0 0 0 5px var(--card), 0 6px 16px rgba(14, 107, 102, 0.28);
+}
+.nav .log-btn .bullseye svg {
+  width: 24px;
+  height: 24px;
+}
+.nav .log-btn[aria-current="page"] .bullseye {
+  box-shadow: 0 0 0 5px var(--card), 0 0 0 8px var(--sun), 0 6px 16px rgba(14, 107, 102, 0.28);
 }
 
 /* ---- avatars, rings, progress --------------------------------------------------------- */
@@ -1003,4 +1029,198 @@ table.t thead .pro {
   height: 12px;
   border-radius: 6px;
   background: var(--teal);
+}
+
+/* ---- 1.1: choices, facts, the daily log, tips and resources ---------------------------- */
+.card.sand {
+  background: var(--sand);
+  border-color: var(--sand);
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  min-height: 56px;
+  border-radius: 16px;
+  border: 2px solid #e5ddd0;
+  background: var(--card);
+  text-align: left;
+  width: 100%;
+}
+.choice .grow {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.choice[aria-checked="true"] {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+.facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.facts b {
+  font-size: 16px;
+}
+.log-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.log-row .grow {
+  flex: 1;
+  min-width: 0;
+}
+.log-in {
+  height: 42px;
+  border-radius: 12px;
+  border: 1.5px solid #e5ddd0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  background: var(--bg);
+}
+.log-text {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 64px;
+  resize: vertical;
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 10px 12px;
+}
+.meal-t {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.meal-t th,
+.meal-t td {
+  text-align: left;
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--line2);
+  vertical-align: middle;
+  font-size: 14px;
+}
+.meal-t thead th {
+  font-size: 12px;
+  color: var(--muted2);
+  font-weight: 700;
+}
+.meal-t td:nth-child(2),
+.meal-t th:nth-child(2) {
+  text-align: center;
+  width: 56px;
+}
+.meal-t td:last-child,
+.meal-t thead th:last-child {
+  text-align: right;
+}
+.meal-t tfoot th,
+.meal-t tfoot td {
+  border-bottom: 0;
+}
+.check-btn {
+  border: 0;
+  background: none;
+  padding: 8px;
+  display: inline-grid;
+  place-items: center;
+}
+.track-head {
+  display: flex;
+  padding: 0 4px;
+  margin-bottom: -6px;
+  font-weight: 700;
+}
+.track-head .grow {
+  flex: 1;
+  padding-left: 46px;
+}
+.switch:disabled {
+  opacity: 0.35;
+}
+.stars {
+  display: inline-flex;
+  gap: 2px;
+}
+.stars button {
+  border: 0;
+  background: none;
+  font-size: 24px;
+  line-height: 1;
+  padding: 4px;
+  color: #d9d0c2;
+}
+.stars button[aria-pressed="true"] {
+  color: #e0a92e;
+}
+.part-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--muted2);
+  margin: 10px 0 2px;
+}
+.tip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--sun-soft);
+}
+.tip-card .kicker {
+  color: #8a5a00;
+}
+.resource {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.resource img,
+.resource .ph {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  object-fit: cover;
+  background: var(--sand);
+}
+.code-btn {
+  border: 1.5px dashed var(--teal);
+  border-radius: 10px;
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  font-weight: 800;
+  font-size: 13px;
+  padding: 5px 10px;
+}
+.crew-log {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.crew-log span {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--sand);
 }

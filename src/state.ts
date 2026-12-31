@@ -1,7 +1,7 @@
 // What the app holds in memory while it runs, and the screen stack.
 import type { AdaptedMove, Health, Session } from "./core";
-import { adapt, templateWeek } from "./core";
-import type { Crew, Log, PlanRef, Profile } from "./supa";
+import { adapt, customWeek, templateWeek } from "./core";
+import type { Crew, Log, PlanRef, Profile, Settings } from "./supa";
 import { daysBetween, today, weekday } from "./ui";
 import { PRO_ON_SALE } from "./config";
 import { screenView } from "./analytics";
@@ -16,11 +16,13 @@ export const state = {
   waterGoal: 2000,
   stepsGoal: 8000,
   pendingInvites: 0,
+  /** What the daily log tracks and shares, and the tip preferences (owner-only). */
+  settings: { log: {}, tips: {} } as Settings,
   /** Onboarding answers before they are saved. */
   draftGoals: [] as string[],
 };
 
-export const blankHealth = (): Health => ({ age: null, heightCm: null, weightKg: null, activity: "light", conditions: [], diet: "everything", allergies: [] });
+export const blankHealth = (): Health => ({ age: null, heightCm: null, weightKg: null, activity: "light", activityLevel: null, sex: null, conditions: [], diet: "everything", diets: [], fasting: null, allergies: [], allergiesOther: "", targetKg: null, targetBmi: null, targetDate: null, goals: [], daysPerWeek: null, minutes: null, areas: [], scenario: null });
 
 export function isPro(): boolean {
   if (!PRO_ON_SALE) return true;
@@ -45,9 +47,15 @@ export function planWeek(plan: PlanRef, day = today()): number {
   return Math.min(Math.max(w, 1), plan.weeks);
 }
 
+/** A week of a plan: a ready-made template, or the personal plan built from its spec. */
+export function weekOf(plan: PlanRef, week: number): Promise<(Session | null)[]> {
+  if (plan.templateId === "custom" && plan.spec) return customWeek(plan.spec, week);
+  return templateWeek(plan.templateId, week);
+}
+
 /** One day of the plan with the editor's dose changes applied. */
 export async function planDay(plan: PlanRef, day: string): Promise<Session | null> {
-  const week = await templateWeek(plan.templateId, planWeek(plan, day));
+  const week = await weekOf(plan, planWeek(plan, day));
   const wd = weekday(day);
   const s = week[wd];
   if (!s) return null;

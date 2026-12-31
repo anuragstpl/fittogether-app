@@ -1,15 +1,16 @@
 // Plan: the week's routine (shared with the crew or your own) and your goals; starting a plan.
-import { adapt, templates, templateWeek, type Template } from "../core";
-import { activePlan, blankHealth, close, currentCrew, open, planWeek, refresh, register, state } from "../state";
+import { adapt, templates, type Template } from "../core";
+import { activePlan, blankHealth, close, currentCrew, open, planWeek, refresh, register, state, weekOf } from "../state";
 import { track } from "../analytics";
 import { deleteGoal, myGoals, saveGoal, saveProfile, updateCrew, words, type Goal, type PlanRef } from "../supa";
-import { $, $$, addDays, busy, DOW, esc, icon, monday, parseDay, sheet, today, toast, weekday } from "../ui";
+import { $, $$, addDays, busy, DOW, esc, icon, monday, PART_LABEL, parseDay, sheet, today, toast, weekday } from "../ui";
+import { personalPlan } from "./onboard";
 
 let tab: "routine" | "goals" = "routine";
 let picked = weekday(today());
 
 export interface PlanData {
-  week: { title: string; minutes: number; moves: { name: string; dose: string; swapped: string | null }[] }[] | null;
+  week: { title: string; minutes: number; moves: { name: string; dose: string; swapped: string | null; part?: string | null }[] }[] | null;
   rest: boolean[];
   goals: Goal[];
 }
@@ -18,7 +19,7 @@ export async function loadPlan(): Promise<PlanData> {
   const p = activePlan();
   const goals = await myGoals().catch(() => [] as Goal[]);
   if (!p) return { week: null, rest: [], goals };
-  const w = await templateWeek(p.plan.templateId, planWeek(p.plan));
+  const w = await weekOf(p.plan, planWeek(p.plan));
   const h = state.health ?? blankHealth();
   const days = await Promise.all(
     w.map(async (s, wd) => {
@@ -26,7 +27,7 @@ export async function loadPlan(): Promise<PlanData> {
       const o = p.plan.overrides?.[String(wd)];
       const moves = s.moves.map((m, i) => ({ ...m, dose: o?.[String(i)] ?? m.dose }));
       const ad = await adapt(moves, h);
-      return { title: s.title, minutes: s.minutes, moves: ad.map((m) => ({ name: m.name, dose: m.dose, swapped: m.swappedFrom })) };
+      return { title: s.title, minutes: s.minutes, moves: ad.map((m) => ({ name: m.name, dose: m.dose, swapped: m.swappedFrom, part: m.part })) };
     }),
   );
   return { week: days, rest: w.map((s) => !s), goals };
@@ -70,7 +71,7 @@ export function renderPlan(d: PlanData): string {
             ${day.moves.length
               ? day.moves
                   .map(
-                    (m, i) => `<div class="row" style="min-height:52px">
+                    (m, i) => `${m.part && m.part !== day.moves[i - 1]?.part ? `<div class="part-label">${PART_LABEL[m.part] ?? ""}</div>` : ""}<div class="row" style="min-height:52px">
                       <span class="grow" style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:600">${esc(m.name)}</span>${m.swapped ? `<span class="swap-tag">For you, in place of ${esc(m.swapped)}</span>` : ""}</span>
                       ${canEdit ? `<span class="stepper"><button data-dose="${i}" data-dir="-1" aria-label="Less">−</button><span>${esc(m.dose)}</span><button data-dose="${i}" data-dir="1" aria-label="More">+</button></span>` : `<span class="small" style="font-weight:700">${esc(m.dose)}</span>`}
                     </div>`,
@@ -191,7 +192,7 @@ function goalSheet(g?: Goal): void {
 // ---- start a plan ----------------------------------------------------------------------
 register("newplan", () => {
   let filter = "all";
-  let pick = activePlan()?.plan.templateId ?? "c25k";
+  let pick = activePlan()?.plan.templateId ?? "custom";
   let list: Template[] = [];
   const tints: Record<string, string> = { run: "#fff3d6", strength: "#e3f3f0", low: "#ece8ff", mobility: "#e3f3f0" };
   const icons: Record<string, string> = {
@@ -211,6 +212,10 @@ register("newplan", () => {
           <h1 class="h1 big" style="margin:0 4px">Start a plan</h1>
           <p class="muted small" style="margin:0 4px">Every move is fitted to each person's health profile.</p>
           <div class="chips">${[["all", "All"], ["run", "Running"], ["strength", "Strength"], ["low", "Low impact"], ["mobility", "Mobility"]].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join("")}</div>
+          ${filter === "all" ? `<button class="plan-opt" data-t="custom" aria-checked="${pick === "custom"}" style="border-width:2px">
+                <span style="width:52px;height:52px;flex-shrink:0;border-radius:16px;background:var(--sun-soft);display:grid;place-items:center">${icon.target}</span>
+                <span class="grow"><span style="display:block;font-size:16px;font-weight:800">Your personal plan</span><span class="small muted" style="display:block;margin-top:3px">Built from your goals: ${state.health?.daysPerWeek ?? 3} days a week, ${state.health?.minutes ?? 30} min, warm-up to cool-down</span></span>
+                <span class="tag shared" style="font-size:11px">For you</span></button>` : ""}
           ${shown
             .map(
               (t) => `<button class="plan-opt" data-t="${t.id}" aria-checked="${pick === t.id}" style="border-width:2px">
@@ -219,7 +224,7 @@ register("newplan", () => {
                 <span class="tag private" style="font-size:11px">${esc(t.level)}</span></button>`,
             )
             .join("")}
-          <button class="btn" id="go" style="margin-top:6px">Start ${esc(list.find((t) => t.id === pick)?.name ?? "")}</button>
+          <button class="btn" id="go" style="margin-top:6px">Start ${esc(pick === "custom" ? "your personal plan" : list.find((t) => t.id === pick)?.name ?? "")}</button>
         </div>`;
     },
     bind(r) {
@@ -228,10 +233,14 @@ register("newplan", () => {
       $$(r, "[data-t]").forEach((b) => b.addEventListener("click", () => ((pick = b.dataset.t!), refresh())));
       $(r, "#go").addEventListener("click", (e) =>
         busy(e.currentTarget as HTMLButtonElement, async () => {
-          const t = list.find((x) => x.id === pick)!;
           const d = today();
           const start = weekday(d) >= 4 ? addDays(monday(d), 7) : monday(d);
-          const plan: PlanRef = { templateId: t.id, name: t.name, startDate: start, weeks: t.weeks };
+          let plan: PlanRef;
+          if (pick === "custom") plan = await personalPlan(state.health ?? blankHealth());
+          else {
+            const t = list.find((x) => x.id === pick)!;
+            plan = { templateId: t.id, name: t.name, startDate: start, weeks: t.weeks };
+          }
           const crew = currentCrew();
           if (crew && crew.owner_id === state.profile!.id) {
             await updateCrew(crew.id, { plan });
@@ -241,7 +250,7 @@ register("newplan", () => {
           track("plan_chosen");
           state.profile!.plan = plan;
           close();
-          toast(`${t.name} starts ${start === monday(d) ? "this week" : "next Monday"}`);
+          toast(`${plan.name} starts ${plan.startDate === monday(d) ? "this week" : "next Monday"}`);
         }, words),
       );
     },

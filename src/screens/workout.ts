@@ -1,10 +1,10 @@
-// The workout player and "Log today".
-import { advice, type AdaptedMove } from "../core";
+// The workout player: warm-up, workout and cool-down, move by move.
+import { type AdaptedMove } from "../core";
 import { keepAwake, setBars } from "../native";
 import { track } from "../analytics";
-import { blankHealth, close, currentCrew, mySession, register, state } from "../state";
-import { crewToday, saveLog, saveWeight, words } from "../supa";
-import { $, $$, busy, esc, icon, ring, shortDate, today, toast } from "../ui";
+import { close, currentCrew, mySession, register, state } from "../state";
+import { crewToday, saveLog, words } from "../supa";
+import { $, esc, icon, ring, today, toast } from "../ui";
 
 /** Seconds in a dose like "30 s", "3 × 30 s", "5 min"; null for reps or distance. */
 export function doseSeconds(dose: string): { sets: number; secs: number } | null {
@@ -78,7 +78,7 @@ register("workout", () => {
         <div class="scroll" style="align-items:stretch;padding:0 20px calc(20px + var(--bottom));color:#fff">
           ${partner ? `<div style="display:flex;justify-content:center"><span style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--teal-2);font-size:12px;font-weight:700"><span class="dot" style="width:8px;height:8px;background:#8fe3c6"></span>${esc(partner)} is working out too</span></div>` : ""}
           <div style="text-align:center;margin-top:8px">
-            <div class="small" style="color:var(--on-teal);font-weight:600">Move ${idx + 1} of ${moves.length}${sets > 1 ? ` · set ${set} of ${sets}` : ""}</div>
+            <div class="small" style="color:var(--on-teal);font-weight:600">${m.part ? `${{ warmup: "Warm-up", main: "Workout", cooldown: "Cool-down" }[m.part]} · ` : ""}Move ${idx + 1} of ${moves.length}${sets > 1 ? ` · set ${set} of ${sets}` : ""}</div>
             <h1 class="display" style="font-size:36px;line-height:1.05;letter-spacing:-1px;margin-top:4px">${esc(m.name)}</h1>
           </div>
           ${
@@ -182,86 +182,6 @@ register("workout", () => {
       clearInterval(tick);
       keepAwake(false);
       setBars(false);
-    },
-  };
-});
-
-register("log", () => {
-  const log = state.log!;
-  let weight = "";
-  return {
-    async render() {
-      const a = await advice(state.health ?? blankHealth(), today());
-      const glasses = Math.max(6, Math.min(14, Math.round(state.waterGoal / 250)));
-      const full = Math.round(log.water_ml / 250);
-      const units = state.profile?.units ?? "metric";
-      return `
-        <div class="topbar"><button class="icon-btn back" data-close aria-label="Close">${icon.close}</button><span class="grow"></span><span class="small" style="font-weight:600;color:var(--muted)">${esc(shortDate(today()))}</span></div>
-        <div class="scroll">
-          <h1 class="h1 big" style="margin:0 4px">Log today</h1>
-          <section class="card">
-            <div class="split"><h2 class="h2">Water</h2><span class="small" style="font-weight:700;color:var(--teal-dark)">${(log.water_ml / 1000).toFixed(2).replace(/0$/, "")} of ${state.waterGoal / 1000} L</span></div>
-            <div style="display:flex;align-items:center;gap:8px;margin-top:10px">
-              <button class="icon-btn" id="less" aria-label="One glass less" style="background:var(--sand);width:40px;height:40px;border-radius:20px">−</button>
-              <div class="glasses" style="grid-template-columns:repeat(${glasses},minmax(0,1fr))">${Array.from({ length: glasses }, (_, i) => `<i class="${i < full ? "full" : ""}"></i>`).join("")}</div>
-              <button class="icon-btn" id="more" aria-label="One glass more" style="background:var(--teal);color:#fff;width:40px;height:40px;border-radius:20px">+</button>
-            </div>
-          </section>
-          <section class="card list">
-            ${a.meals
-              .map(
-                (m) => `<button class="row" data-meal="${m.slot}" aria-pressed="${!!log.meals[m.slot]}" style="min-height:48px">
-                <span class="check ${log.meals[m.slot] ? "on" : ""}" style="color:#fff">${log.meals[m.slot] ? icon.check : ""}</span>
-                <span style="width:74px;font-size:14px;font-weight:700">${esc(m.when)}</span><span class="grow small muted">Suggested: ${esc(m.name)}</span></button>`,
-              )
-              .join("")}
-          </section>
-          <section class="card">
-            <h2 class="h2" style="margin-bottom:10px">How's your energy?</h2>
-            <div class="nums">${[["low", "Low"], ["ok", "Okay"], ["good", "Good"], ["great", "Great"]].map(([k, l]) => `<button data-energy="${k}" aria-pressed="${log.energy === k}" style="font-size:13px">${l}</button>`).join("")}</div>
-          </section>
-          <section class="card" style="display:flex;align-items:center;gap:12px">
-            <span class="grow"><b>Weight</b><br><span class="tiny muted" style="display:inline-flex;gap:4px;align-items:center">${icon.lock}Only you see this</span></span>
-            <input id="weight" inputmode="decimal" value="${esc(weight)}" placeholder="–" style="width:76px;height:42px;border-radius:12px;border:1.5px solid #e5ddd0;text-align:center;font-size:17px;font-weight:700;background:var(--bg)">
-            <span class="small muted">${units === "metric" ? "kg" : "lb"}</span>
-          </section>
-          <section class="card" style="display:flex;align-items:center;gap:12px">
-            <span class="grow"><b>Steps</b><br><span class="tiny muted">From your phone, or type them</span></span>
-            <input id="steps" inputmode="numeric" value="${log.steps || ""}" placeholder="0" style="width:96px;height:42px;border-radius:12px;border:1.5px solid #e5ddd0;text-align:center;font-size:17px;font-weight:700;background:var(--bg)">
-          </section>
-          <section class="card" style="display:flex;align-items:center;gap:12px"><span class="grow"><b>Rest day</b><br><span class="tiny muted">Counts towards your streak</span></span><button class="switch" id="rest" role="switch" aria-checked="${log.rest_day}"></button></section>
-          <p class="fine" style="margin:0 6px">Your crew sees that you logged water and meals, not what you ate or weigh.</p>
-          <button class="btn" id="save">Save</button>
-        </div>`;
-    },
-    bind(r) {
-      const rerender = async () => {
-        weight = ($<HTMLInputElement>(r, "#weight")?.value ?? weight).trim();
-        r.innerHTML = await this.render();
-        this.bind!(r);
-      };
-      $$(r, "[data-close]").forEach((b) => b.addEventListener("click", close));
-      $(r, "#less").addEventListener("click", () => ((log.water_ml = Math.max(0, log.water_ml - 250)), rerender()));
-      $(r, "#more").addEventListener("click", () => ((log.water_ml = Math.min(20000, log.water_ml + 250)), rerender()));
-      $$(r, "[data-meal]").forEach((b) => b.addEventListener("click", () => ((log.meals = { ...log.meals, [b.dataset.meal!]: !log.meals[b.dataset.meal!] }), rerender())));
-      $$(r, "[data-energy]").forEach((b) => b.addEventListener("click", () => ((log.energy = b.dataset.energy as typeof log.energy), rerender())));
-      $(r, "#rest").addEventListener("click", () => ((log.rest_day = !log.rest_day), rerender()));
-      $(r, "#save").addEventListener("click", (e) =>
-        busy(e.currentTarget as HTMLButtonElement, async () => {
-          const st = parseInt($<HTMLInputElement>(r, "#steps").value, 10);
-          if (st >= 0 && st <= 200000) log.steps = st;
-          await saveLog(log);
-          track("log_saved");
-          const w = parseFloat($<HTMLInputElement>(r, "#weight").value);
-          if (w > 0) {
-            const kg = (state.profile?.units ?? "metric") === "metric" ? w : w / 2.20462;
-            if (kg < 20 || kg > 400) return toast("Check the weight");
-            await saveWeight(today(), kg);
-          }
-          close();
-          toast("Saved");
-        }, words),
-      );
     },
   };
 });
